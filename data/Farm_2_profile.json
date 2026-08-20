@@ -1,0 +1,8 @@
+{
+  "system": "Dairy",
+  "location": "Nova Scotia",
+  "milk_fat_pct": 3.71,
+  "milk_protein_pct": 3.5,
+  "_comment": "milk_fat_pct and milk_protein_pct are read from the Holos farm file and used to recompute FPCM, because the exported FPCM column reflects only the fat term of the correction equation. Kept out of 'notes' so it does not render on the dashboard.",
+  "notes": ""
+}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="split">
+  <div class="card card-pad intro">
+    <h2>Estimate emissions for some &ldquo;what-if&rdquo; scenarios</h2>
+    <p>Model the effect of mitigation actions before committing to them. The chart
+       compares your current baseline against an improved-practices scenario built
+       from the recommended actions — so you can see the potential change without
+       making it yet.</p>
+    <a class="more" href="#">Read More</a>
+  </div>
+
+  <div>
+    {% set cards = [
+      ('&#128202;','Scenario Analysis','Estimate scenario outcomes from your inputs','#wfChart'),
+      ('&#128269;','Compare Assessment','Compare two farms side by side', url_for('compare', a=farm.farm_id)),
+      ('&#127758;','Cross-Enterprise View','Compare your emission profile with the other assessments', url_for('all_assessments', farm=farm.farm_id)) ] %}
+    {% for icon, name, sub, href in cards %}
+      <a class="card list-card" href="{{ href }}">
+        <span class="lic">{{ icon|safe }}</span>
+        <div><h3 style="font-size:18px">{{ name }}</h3><p>{{ sub }}</p></div>
+      </a>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- what-if scenario -->
+<div class="card card-pad" style="margin-top:22px">
+  <h2 class="card-title">Scenario Analysis — Baseline vs Improved Practices</h2>
+  <div class="toggle-row">
+    <label class="switch"><input type="checkbox" id="wf"><span class="slider"></span></label>
+    <span id="wf-state" style="font-weight:700;color:#5a6571">Showing baseline and improved</span>
+    <span class="chip" id="wf-chip">&#8595; {{ farm.scenario_reduction_pct }}% potential</span>
+  </div>
+  <canvas id="wfChart" height="90"></canvas>
+  <p class="footnote">Baseline total {{ farm.annual_mg }} Mg CO&#8322;e · improved-practices scenario
+     {{ farm.scenario_total_mg }} Mg CO&#8322;e.</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script id="page-data" type="application/json">
+{{ {"labels": farm.sources_mg.keys()|list,
+    "base": farm.sources_mg.values()|list,
+    "scen": farm.scenario_sources_mg.values()|list} | tojson }}
+</script>
+<script>
+const D = JSON.parse(document.getElementById('page-data').textContent);
+const chart = new Chart(document.getElementById('wfChart'), {
+  type:'bar',
+  data:{labels:D.labels, datasets:[
+    {label:'Baseline', data:D.base, backgroundColor:'#5b6fe0', borderRadius:6},
+    {label:'Improved practices', data:D.scen, backgroundColor:'#28b463', borderRadius:6}
+  ]},
+  // Animation is off so a bar's drawn height always equals its value on the axis.
+  // With it on, a screenshot taken before the grow animation finishes captures the
+  // bars part-height against a full-height axis, which is how the published
+  // Figure S3 came to show them at 68% of their own scale.
+  options:{animation:false, plugins:{legend:{position:'bottom'}}, scales:{y:{grid:{color:'#eef1f5'},title:{display:true,text:'Mg CO₂e'}},x:{grid:{display:false}}}}
+});
+// Both series are visible on load, so the panel shows the baseline-versus-improved
+// comparison its heading promises. The switch isolates the improved scenario.
+const cb = document.getElementById('wf');
+cb.addEventListener('change', e=>{
+  const only = e.target.checked;
+  chart.data.datasets[0].hidden = only;
+  chart.data.datasets[1].hidden = false;
+  chart.update();
+  document.getElementById('wf-state').textContent =
+    only ? 'Showing improved practices only' : 'Showing baseline and improved';
+});
+</script>
+{% endblock %}

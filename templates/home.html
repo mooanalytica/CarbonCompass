@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block body %}
+
+<!-- stat cards -->
+<div class="grid stats4">
+  <div class="stat blue">
+    <div class="label">Emissions (Monthly avg)</div>
+    <div class="value">{{ '{:,}'.format(avg_monthly) }} <small>kg CO&#8322;e</small></div>
+    <span class="gic">&#127807;</span>
+  </div>
+  <div class="stat green">
+    <div class="label">Emissions (Annual)</div>
+    <div class="value">{{ '{:,}'.format(farm.annual_kg) }} <small>kg CO&#8322;e</small></div>
+    <span class="gic">&#127807;</span>
+  </div>
+  <div class="stat teal">
+    <div class="label">New Suggestions</div>
+    <div class="value">{{ farm.decision.recommendations|length }}</div>
+    <span class="gic">&#128161;</span>
+  </div>
+  <div class="stat amber">
+    <div class="label">Emission Intensity</div>
+    <div class="value">{{ farm.intensity_kg_per_fpcm }} <small>kg CO&#8322;e/kg FPCM</small></div>
+    <span class="gic">&#9729;</span>
+  </div>
+</div>
+
+<!-- overview + sources -->
+<div class="grid row-2" style="margin-top:18px">
+  <div class="card card-pad">
+    <h2 class="card-title">Emission Overview (monthly, kg CO&#8322;e)</h2>
+    <canvas id="overviewChart" height="120"></canvas>
+  </div>
+  <div class="card card-pad">
+    <h2 class="card-title">Emission Sources</h2>
+    <canvas id="sourcesChart" height="200"></canvas>
+  </div>
+</div>
+
+<!-- source share + production -->
+<div class="grid row-2eq" style="margin-top:18px">
+  <div class="card card-pad">
+    <h2 class="card-title">Emission Share by Source</h2>
+    {% set colors = {'Enteric':'#4f6fe0','Manure':'#28b463','Soil N\u2082O':'#efa330','Energy':'#16b8c4'} %}
+    {% for name, val in farm.donut.items() %}
+      {% set pct = (val / farm.annual_mg * 100) if farm.annual_mg else 0 %}
+      <div class="hbar">
+        <div class="top"><span>{{ name }}</span><span>{{ pct|round(0)|int }}%</span></div>
+        <div class="track"><div class="fill" style="width:{{ pct }}%;background:{{ colors.get(name,'#5b6fe0') }}"></div></div>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="card card-pad">
+    <h2 class="card-title">Production (Annual)</h2>
+    {% set prod = [('Milk', farm.milk_kg, '#e2553f'),
+                   ('FPCM (fat-protein corrected)', farm.fpcm_kg, '#f1c40f'),
+                   ('Harvest', farm.production.get('harvest_kg',0)|round(0)|int, '#27ae60'),
+                   ('Beef', farm.production.get('beef_kg',0)|round(0)|int, '#8e6f4e')] %}
+    {% set pmax = prod | map(attribute=1) | max %}
+    {% if pmax and pmax > 0 %}
+      {% for label, val, col in prod if val and val > 0 %}
+        <div class="hbar">
+          <div class="top"><span>{{ label }}</span><span>{{ '{:,}'.format(val) }} kg</span></div>
+          <div class="track"><div class="fill" style="width:{{ (val/pmax*100) if pmax else 0 }}%;background:{{ col }}"></div></div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty">No production totals reported for this farm type.</div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- cost analysis — shown only when cost data is available -->
+{% if farm.costs.has_data %}
+<div class="card card-pad" style="margin-top:18px">
+  <h2 class="card-title">Cost Analysis (Monthly)</h2>
+    {% set cmax = (farm.costs.rows | map(attribute='value') | max) %}
+    <div class="cost-summary">
+      <div class="cost-chip income"><span>Income</span><b>{{ '{:,.0f}'.format(farm.costs.income_total) }}</b></div>
+      <div class="cost-chip expend"><span>Expenditure</span><b>{{ '{:,.0f}'.format(farm.costs.expenditure_total) }}</b></div>
+      <div class="cost-chip net {{ 'pos' if farm.costs.net >= 0 else 'neg' }}">
+        <span>Net</span><b>{{ '{:,.0f}'.format(farm.costs.net) }}</b>
+      </div>
+    </div>
+    <div class="cost-bars">
+      {% for c in farm.costs.rows %}
+        <div class="hbar">
+          <div class="top">
+            <span>{{ c.item }} <small class="tag {{ c.category }}">{{ c.category }}</small></span>
+            <span>{{ '{:,.0f}'.format(c.value) }}</span>
+          </div>
+          <div class="track">
+            <div class="fill" style="width:{{ (c.value/cmax*100) if cmax else 0 }}%;background:{{ '#28b463' if c.category=='income' else '#e2553f' }}"></div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <p class="footnote">Monthly income vs expenditure, for a quick viability read alongside emissions.</p>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block scripts %}
+<script id="page-data" type="application/json">
+{{ {"labels": farm.monthly_labels, "monthly": farm.monthly_kg,
+    "donutLabels": farm.donut.keys()|list, "donutValues": farm.donut.values()|list} | tojson }}
+</script>
+<script>
+const D = JSON.parse(document.getElementById('page-data').textContent);
+new Chart(document.getElementById('overviewChart'), {
+  type:'line',
+  data:{labels:D.labels, datasets:[{data:D.monthly, borderColor:'#5b6fe0', backgroundColor:'rgba(91,111,224,.10)',
+        fill:true, tension:.4, pointRadius:3, pointBackgroundColor:'#5b6fe0', borderWidth:3}]},
+  // animation off: see the note in what_if_scenario.html — a mid-animation
+  // screenshot renders a partially swept line or arc against a full-scale axis.
+  options:{animation:false, plugins:{legend:{display:false}}, scales:{y:{grid:{color:'#eef1f5'}},x:{grid:{display:false}}}}
+});
+new Chart(document.getElementById('sourcesChart'), {
+  type:'doughnut',
+  data:{labels:D.donutLabels, datasets:[{data:D.donutValues,
+        backgroundColor:['#4f6fe0','#28b463','#efa330','#16b8c4'], borderWidth:2, borderColor:'#fff'}]},
+  options:{animation:false, cutout:'62%', plugins:{legend:{position:'bottom'}}}
+});
+</script>
+{% endblock %}

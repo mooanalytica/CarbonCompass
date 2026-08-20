@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block body %}
+
+<div class="card card-pad intro" style="margin-bottom:18px">
+  <h2>Everything the dashboard does</h2>
+  <p>CarbonCompass is built around one idea: take the rich-but-awkward Holos output and make
+     it usable. Here is what each part of the interface gives a producer.</p>
+</div>
+
+<div class="grid feature-grid">
+  <div class="card feature">
+    <div class="fic">&#128202;</div>
+    <h3>Emission overview</h3>
+    <p>Monthly trend line and annual totals in kg / Mg CO&#8322;e, read straight from the
+       Holos Farm Total and monthly sub-totals.</p>
+  </div>
+  <div class="card feature">
+    <div class="fic">&#127858;</div>
+    <h3>Source breakdown</h3>
+    <p>Enteric, manure, soil N&#8322;O and energy split out as a donut and share bars, so the
+       mix is clear at a glance.</p>
+  </div>
+  <div class="card feature">
+    <div class="fic">&#128293;</div>
+    <h3>Hotspot detection</h3>
+    <p>Sources ranked by contribution, with the leading driver flagged and each
+       reported source's share of the footprint stated in plain language.</p>
+  </div>
+  <div class="card feature">
+    <div class="fic">&#128161;</div>
+    <h3>Recommendations</h3>
+    <p>Each hotspot maps to practical, Atlantic-Canada-relevant actions with an
+       indicative reduction figure.</p>
+  </div>
+  <div class="card feature">
+    <div class="fic">&#128200;</div>
+    <h3>What-if scenario assessment</h3>
+    <p>Toggle an improved-practices scenario to see the indicative change before
+       committing to any action.</p>
+  </div>
+  <div class="card feature">
+    <div class="fic">&#9878;&#65039;</div>
+    <h3>Cross-enterprise comparison</h3>
+    <p>Compare any two farms side by side, and browse every assessment found in the
+       data folder.</p>
+  </div>
+  <div class="card feature">
+    <div class="fic">&#127806;</div>
+    <h3>Multi-category</h3>
+    <p>Dairy, poultry, blueberry and mixed farms each render with their own emission
+       signature — no hard-coding.</p>
+  </div>
+  <div class="card feature">
+    <div class="fic">&#128176;</div>
+    <h3>Cost analysis</h3>
+    <p>Drop in an optional costs file to see monthly income vs expenditure alongside
+       the emissions story.</p>
+  </div>
+  <div class="card feature">
+    <div class="fic">&#128424;&#65039;</div>
+    <h3>Report-ready</h3>
+    <p>A print stylesheet expands the cards and hides the chrome so every page exports
+       cleanly as a figure.</p>
+  </div>
+</div>
+
+{% endblock %}

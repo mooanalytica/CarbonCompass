@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block body %}
+
+<div class="card card-pad intro" style="margin-bottom:18px">
+  <h2>What people are saying</h2>
+  <p>Feedback from producers and advisors trialling CarbonCompass across Atlantic Canada.
+     (Illustrative quotes for the prototype.)</p>
+</div>
+
+<div class="grid rec3">
+  {% set quotes = [
+    ('&#128004;','Dairy producer, NS','“Seeing enteric methane called out as the number-one driver — with a feed action next to it — made the conversation with my advisor much easier.”'),
+    ('&#128020;','Poultry farmer, NB','“For us it was barn energy, not animals. The dashboard made that obvious instead of lumping everything together.”'),
+    ('&#129744;','Blueberry grower, PEI','“The soil-N₂O and field-energy split helped us target where reductions are actually possible.”') ] %}
+  {% for icon, who, text in quotes %}
+    <div class="card testimonial">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="quote">{{ text }}</p>
+      <div class="who"><span class="tic">{{ icon|safe }}</span> {{ who }}</div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="section-h">&#128172; Share your feedback</div>
+<div class="card card-pad">
+  <form class="contact-form feedback-form" onsubmit="event.preventDefault(); this.reset();
+        document.getElementById('fbOk').style.display='block';">
+    <div class="fb-row">
+      <label>Name<input type="text" name="name" placeholder="Your name"></label>
+      <label>Role
+        <select name="role">
+          <option>Producer</option><option>Advisor</option>
+          <option>Researcher</option><option>Other</option>
+        </select>
+      </label>
+      <label>Rating
+        <select name="rating">
+          <option>★★★★★ — Excellent</option>
+          <option>★★★★ — Good</option>
+          <option>★★★ — Okay</option>
+          <option>★★ — Needs work</option>
+          <option>★ — Poor</option>
+        </select>
+      </label>
+    </div>
+    <label>Your feedback<textarea name="message" rows="4" placeholder="What worked, what was confusing, what to add next…" required></textarea></label>
+    <button type="submit" class="btn-profile" style="justify-content:center">Submit feedback</button>
+    <p id="fbOk" class="form-ok" style="display:none">&#10003; Thanks for the feedback — this is a prototype form, so nothing was actually sent.</p>
+  </form>
+</div>
+
+{% endblock %}

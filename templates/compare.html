@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block body %}
+
+<!-- farm pickers -->
+<form class="card card-pad cmp-pick" method="get" action="{{ url_for('compare') }}">
+  <div class="cmp-field">
+    <label for="cmpA">Farm A</label>
+    <select id="cmpA" name="a">
+      {% for m in farm_meta %}
+        <option value="{{ m.id }}" {{ 'selected' if m.id == farm_a.farm_id }}>{{ m.name }} &mdash; {{ m.type }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <span class="cmp-vs">vs</span>
+  <div class="cmp-field">
+    <label for="cmpB">Farm B</label>
+    <select id="cmpB" name="b">
+      {% for m in farm_meta %}
+        <option value="{{ m.id }}" {{ 'selected' if m.id == farm_b.farm_id }}>{{ m.name }} &mdash; {{ m.type }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit" class="btn-profile" style="margin-left:auto">Compare &#8594;</button>
+</form>
+
+<!-- headline comparison cards -->
+<!-- This is an emission-PROFILE comparison, not a performance ranking. The
+     absolute between-farm difference was removed (Round 3): comparing the totals
+     of farms of different type and scale carries no performance meaning. What is
+     compared is the shape of each footprint - leading source and methane share. -->
+<p class="footnote" style="margin:18px 0 0">Emission-profile comparison — not a
+   performance ranking. Farms of different enterprise and scale are not ranked
+   against one another.</p>
+<div class="grid stats4" style="margin-top:10px">
+  <div class="stat blue">
+    <div class="label">{{ farm_a.farm_name }} — Annual</div>
+    <div class="value">{{ farm_a.annual_mg }} <small>Mg CO&#8322;e</small></div>
+    <span class="gic">&#127981;</span>
+  </div>
+  <div class="stat teal">
+    <div class="label">{{ farm_b.farm_name }} — Annual</div>
+    <div class="value">{{ farm_b.annual_mg }} <small>Mg CO&#8322;e</small></div>
+    <span class="gic">&#127981;</span>
+  </div>
+  <div class="stat amber">
+    <div class="label">Leading source — A</div>
+    <div class="value" style="font-size:18px">{{ farm_a.decision.hotspots[0].name }} <small>{{ farm_a.decision.hotspots[0].pct }}%</small></div>
+    <span class="gic">&#128293;</span>
+  </div>
+  <div class="stat amber">
+    <div class="label">Leading source — B</div>
+    <div class="value" style="font-size:18px">{{ farm_b.decision.hotspots[0].name }} <small>{{ farm_b.decision.hotspots[0].pct }}%</small></div>
+    <span class="gic">&#128293;</span>
+  </div>
+</div>
+
+<!-- grouped bar chart -->
+<div class="card card-pad" style="margin-top:18px">
+  <h2 class="card-title">Emission Sources — {{ farm_a.farm_name }} vs {{ farm_b.farm_name }} (Mg CO&#8322;e)</h2>
+  <canvas id="cmpChart" height="110"></canvas>
+</div>
+
+<!-- side-by-side table -->
+<div class="card card-pad" style="margin-top:18px">
+  <h2 class="card-title">Comparison Table</h2>
+  <table class="cmp-table">
+    <thead>
+      <tr><th>Metric</th><th>{{ farm_a.farm_name }}</th><th>{{ farm_b.farm_name }}</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Farm type</td><td>{{ farm_a.farm_type }}</td><td>{{ farm_b.farm_type }}</td></tr>
+      <tr><td>Annual emissions (Mg CO&#8322;e)</td><td>{{ farm_a.annual_mg }}</td><td>{{ farm_b.annual_mg }}</td></tr>
+      <tr><td>Methane share</td><td>{{ farm_a.methane_share_pct }}%</td><td>{{ farm_b.methane_share_pct }}%</td></tr>
+      <tr><td>Emission intensity (kg CO&#8322;e/kg FPCM)</td>
+          <td>{{ farm_a.intensity_kg_per_fpcm or '—' }}</td>
+          <td>{{ farm_b.intensity_kg_per_fpcm or '—' }}</td></tr>
+      <tr><td>Top driver</td>
+          <td>{{ farm_a.decision.hotspots[0].name }} ({{ farm_a.decision.hotspots[0].pct }}%)</td>
+          <td>{{ farm_b.decision.hotspots[0].name }} ({{ farm_b.decision.hotspots[0].pct }}%)</td></tr>
+      <tr><td>Modelled scenario reduction</td>
+          <td>{{ farm_a.scenario_reduction_pct }}%</td>
+          <td>{{ farm_b.scenario_reduction_pct }}%</td></tr>
+    </tbody>
+  </table>
+  <p class="footnote">Magnitudes come from each farm's parsed Holos export.</p>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script id="page-data" type="application/json">
+{{ {"labels": farm_a.sources_mg.keys()|list,
+    "a": farm_a.sources_mg.values()|list,
+    "b": farm_b.sources_mg.values()|list,
+    "na": farm_a.farm_name, "nb": farm_b.farm_name} | tojson }}
+</script>
+<script>
+const D = JSON.parse(document.getElementById('page-data').textContent);
+new Chart(document.getElementById('cmpChart'), {
+  type:'bar',
+  data:{labels:D.labels, datasets:[
+    {label:D.na, data:D.a, backgroundColor:'#5b6fe0', borderRadius:6},
+    {label:D.nb, data:D.b, backgroundColor:'#28b463', borderRadius:6}
+  ]},
+  // animation off: see the note in what_if_scenario.html — a mid-animation
+  // screenshot renders the bars short against a full-height axis.
+  options:{animation:false, plugins:{legend:{position:'bottom'}},
+    scales:{y:{grid:{color:'#eef1f5'},title:{display:true,text:'Mg CO₂e'}},x:{grid:{display:false}}}}
+});
+</script>
+{% endblock %}

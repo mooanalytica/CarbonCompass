@@ -1,0 +1,207 @@
+﻿case,parameter,value
+dairy,Yield Assignment Method,SmallAreaData
+dairy,Use Custom Starting Soil Organic Carbon Value,False
+dairy,Starting SOC Value,0
+dairy,Residue Input Calculation Method,Default
+dairy,Soil Data Acquisition Method,Default
+dairy,Carbon Concentration  (kg kg^-1),0.45
+dairy,Emergence Day,141
+dairy,Ripening Day,197
+dairy,Variance,300
+dairy,Alfa,0.7
+dairy,Decomposition Minimum Temperature  (°C),-3.78
+dairy,Decomposition Maximum Temperature  (°C),30
+dairy,Moisture Response Function At Saturation,0.42
+dairy,Moisture Response Function At Wilting Point,0.18
+dairy,Percentage Of Product Returned To Soil For Annuals,2
+dairy,Percentage Of Straw Returned To Soil For Annuals,100
+dairy,Percentage Of Roots Returned To Soil For Annuals,100
+dairy,Percentage Of Product Yield Returned To Soil For Silage Crops,2
+dairy,Percentage Of Roots Returned To Soil For Silage Crops,100
+dairy,Percentage Of Product Yield Returned To Soil For Cover Crops,100
+dairy,Percentage Of Product Yield Returned To Soil For Cover Crops Forage,35
+dairy,Percentage Of Product Yield Returned To Soil For Cover Crops Produce,0
+dairy,Percentage Of Straw Returned To Soil For Cover Crops,100
+dairy,Percentage Of Roots Returned To Soil For Cover Crops,100
+dairy,Percentage Of Product Returned To Soil For Root Crops,0
+dairy,Percentage Of Straw Returned To Soil For Root Crops,100
+dairy,Percentage Of Product Returned To Soil For Perennials,35
+dairy,Percentage Of Roots Returned To Soil For Perennials,100
+dairy,Percentage Of Product Returned To Soil For Rangeland Due To Harvest Loss,35
+dairy,Percentage Of Roots Returned To Soil For Rangeland,100
+dairy,Percentage Of Product Returned To Soil For Fodder Corn,35
+dairy,Percentage Of Roots Returned To Soil For Fodder Corn,100
+dairy,Decomposition Rate Constant Young Pool,0.8
+dairy,Decomposition Rate Constant Old Pool,0.00605
+dairy,Old Pool Carbon N,0.1
+dairy,NO Ratio,0.1
+dairy,Emission Factor For Leaching And Runoff  (kg N2O-N (kg N)^-1),0.011
+dairy,Emission Factor For Volatilization  (kg N2O-N (kg N)^-1),0.01
+dairy,Fraction Of N Lost By Volatilization,0.21
+dairy,Microbe Death,0.2
+dairy,Denitrification,0.5
+dairy,Carbon modelling strategy,IPCCTier2
+dairy,Run In Period Years,15
+dairy,Humification Coefficient Above Ground,0.125
+dairy,Humification Coefficient Below Ground,0.3
+dairy,Humification Coefficient Manure,0.31
+dairy,Climate filename,climate.csv
+dairy,Climate Data Acquisition,NASA
+dairy,Use climate parameter instead of management factor,True
+dairy,Enable Carbon Modelling,True
+dairy,January Precipitation,100.94064516
+dairy,February Precipitation,94.96935484
+dairy,March Precipitation,100.2983871
+dairy,April Precipitation,96.39451613
+dairy,May Precipitation,95.96096774
+dairy,June Precipitation,96.68451613
+dairy,July Precipitation,83.12129032
+dairy,August Precipitation,82.25548387
+dairy,September Precipitation,94.82967742
+dairy,October Precipitation,122.99419355
+dairy,November Precipitation,122.50387097
+dairy,December Precipitation,133.61806452
+dairy,January Potential Evapotranspiration,2.03528773
+dairy,February Potential Evapotranspiration,1.82434844
+dairy,March Potential Evapotranspiration,8.04408578
+dairy,April Potential Evapotranspiration,32.39439951
+dairy,May Potential Evapotranspiration,70.48935735
+dairy,June Potential Evapotranspiration,97.09768824
+dairy,July Potential Evapotranspiration,113.19495625
+dairy,August Potential Evapotranspiration,107.02589375
+dairy,September Potential Evapotranspiration,78.10294975
+dairy,October Potential Evapotranspiration,45.39917655
+dairy,November Potential Evapotranspiration,17.20771258
+dairy,December Potential Evapotranspiration,5.12460058
+dairy,January Mean Temperature,-3.26847778
+dairy,February Mean Temperature,-3.24958025
+dairy,March Mean Temperature,-0.33454444
+dairy,April Mean Temperature,3.90541379
+dairy,May Mean Temperature,8.7636
+dairy,June Mean Temperature,14.10202299
+dairy,July Mean Temperature,18.5619
+dairy,August Mean Temperature,19.49586667
+dairy,September Mean Temperature,16.79371264
+dairy,October Mean Temperature,11.5118
+dairy,November Mean Temperature,5.9181954
+dairy,December Mean Temperature,0.60386667
+dairy,Province,NovaScotia
+dairy,Year Of Observation,2026
+dairy,Soil Great Group,HumoFerricPodzol
+dairy,Soil functional category,EasternCanada
+dairy,Bulk Density,1
+dairy,Soil Texture,Medium
+dairy,Soil Ph,6
+dairy,Top Layer Thickness  (mm),150
+dairy,Proportion Of Sand In Soil,0.4
+dairy,Proportion Of Clay In Soil,0.2
+dairy,Proportion Of Soil Organic Carbon,1
+dairy,ProvinceDescription,Nova Scotia
+dairy,TotalAgriculturalArea,0.0
+dairy,YearOfObservation,2026
+dairy,MeasurementSystemType,0
+dairy,CarbonModellingEquilibriumYear,1985
+dairy,IsBasicMode,False
+blueberry,Yield Assignment Method,SmallAreaData
+blueberry,Use Custom Starting Soil Organic Carbon Value,False
+blueberry,Starting SOC Value,0
+blueberry,Residue Input Calculation Method,Default
+blueberry,Soil Data Acquisition Method,Default
+blueberry,Carbon Concentration  (kg kg^-1),0.45
+blueberry,Emergence Day,141
+blueberry,Ripening Day,197
+blueberry,Variance,300
+blueberry,Alfa,0.7
+blueberry,Decomposition Minimum Temperature  (°C),-3.78
+blueberry,Decomposition Maximum Temperature  (°C),30
+blueberry,Moisture Response Function At Saturation,0.42
+blueberry,Moisture Response Function At Wilting Point,0.18
+blueberry,Percentage Of Product Returned To Soil For Annuals,2
+blueberry,Percentage Of Straw Returned To Soil For Annuals,100
+blueberry,Percentage Of Roots Returned To Soil For Annuals,100
+blueberry,Percentage Of Product Yield Returned To Soil For Silage Crops,2
+blueberry,Percentage Of Roots Returned To Soil For Silage Crops,100
+blueberry,Percentage Of Product Yield Returned To Soil For Cover Crops,100
+blueberry,Percentage Of Product Yield Returned To Soil For Cover Crops Forage,35
+blueberry,Percentage Of Product Yield Returned To Soil For Cover Crops Produce,0
+blueberry,Percentage Of Straw Returned To Soil For Cover Crops,100
+blueberry,Percentage Of Roots Returned To Soil For Cover Crops,100
+blueberry,Percentage Of Product Returned To Soil For Root Crops,0
+blueberry,Percentage Of Straw Returned To Soil For Root Crops,100
+blueberry,Percentage Of Product Returned To Soil For Perennials,35
+blueberry,Percentage Of Roots Returned To Soil For Perennials,100
+blueberry,Percentage Of Product Returned To Soil For Rangeland Due To Harvest Loss,35
+blueberry,Percentage Of Roots Returned To Soil For Rangeland,100
+blueberry,Percentage Of Product Returned To Soil For Fodder Corn,35
+blueberry,Percentage Of Roots Returned To Soil For Fodder Corn,100
+blueberry,Decomposition Rate Constant Young Pool,0.8
+blueberry,Decomposition Rate Constant Old Pool,0.00605
+blueberry,Old Pool Carbon N,0.1
+blueberry,NO Ratio,0.1
+blueberry,Emission Factor For Leaching And Runoff  (kg N2O-N (kg N)^-1),0.011
+blueberry,Emission Factor For Volatilization  (kg N2O-N (kg N)^-1),0.01
+blueberry,Fraction Of N Lost By Volatilization,0.21
+blueberry,Microbe Death,0.2
+blueberry,Denitrification,0.5
+blueberry,Carbon modelling strategy,IPCCTier2
+blueberry,Run In Period Years,15
+blueberry,Humification Coefficient Above Ground,0.125
+blueberry,Humification Coefficient Below Ground,0.3
+blueberry,Humification Coefficient Manure,0.31
+blueberry,Climate filename,climate.csv
+blueberry,Climate Data Acquisition,NASA
+blueberry,Use climate parameter instead of management factor,True
+blueberry,Enable Carbon Modelling,True
+blueberry,January Precipitation,67.69290323
+blueberry,February Precipitation,60.91129032
+blueberry,March Precipitation,66.86032258
+blueberry,April Precipitation,69.55225806
+blueberry,May Precipitation,75.77870968
+blueberry,June Precipitation,81.90451613
+blueberry,July Precipitation,73.86645161
+blueberry,August Precipitation,75.02774194
+blueberry,September Precipitation,88.39903226
+blueberry,October Precipitation,99.46741935
+blueberry,November Precipitation,89.06322581
+blueberry,December Precipitation,87.3583871
+blueberry,January Potential Evapotranspiration,0.6343026
+blueberry,February Potential Evapotranspiration,0.59272254
+blueberry,March Potential Evapotranspiration,3.85275271
+blueberry,April Potential Evapotranspiration,23.86584622
+blueberry,May Potential Evapotranspiration,66.50136101
+blueberry,June Potential Evapotranspiration,98.25366606
+blueberry,July Potential Evapotranspiration,117.489337
+blueberry,August Potential Evapotranspiration,109.16603428
+blueberry,September Potential Evapotranspiration,75.72907538
+blueberry,October Potential Evapotranspiration,42.55269761
+blueberry,November Potential Evapotranspiration,11.73014702
+blueberry,December Potential Evapotranspiration,1.98962233
+blueberry,January Mean Temperature,-6.56965556
+blueberry,February Mean Temperature,-6.6607037
+blueberry,March Mean Temperature,-2.60072222
+blueberry,April Mean Temperature,2.72317241
+blueberry,May Mean Temperature,8.28141111
+blueberry,June Mean Temperature,14.66710345
+blueberry,July Mean Temperature,19.71735556
+blueberry,August Mean Temperature,20.3409
+blueberry,September Mean Temperature,16.7914023
+blueberry,October Mean Temperature,10.92153333
+blueberry,November Mean Temperature,3.70612644
+blueberry,December Mean Temperature,-2.30063333
+blueberry,Province,NovaScotia
+blueberry,Year Of Observation,2026
+blueberry,Soil Great Group,SombricBrunisol
+blueberry,Soil functional category,EasternCanada
+blueberry,Bulk Density,1
+blueberry,Soil Texture,Coarse
+blueberry,Soil Ph,6
+blueberry,Top Layer Thickness  (mm),150
+blueberry,Proportion Of Sand In Soil,0.65
+blueberry,Proportion Of Clay In Soil,0.1
+blueberry,Proportion Of Soil Organic Carbon,2
+blueberry,ProvinceDescription,Nova Scotia
+blueberry,TotalAgriculturalArea,1.0
+blueberry,YearOfObservation,2026
+blueberry,MeasurementSystemType,0
+blueberry,CarbonModellingEquilibriumYear,1985
+blueberry,IsBasicMode,False

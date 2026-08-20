@@ -1,0 +1,72 @@
+﻿parameter,value
+Phase Number,0
+Name,Field #1
+Area,1
+Current Year,2026
+Crop Year,1990
+Crop Type,BerriesAndGrapes
+Tillage Type,Reduced
+Year In Perennial Stand,0
+Perennial Stand ID,00000000-0000-0000-0000-000000000000
+Perennial Stand Length,1
+Biomass Coefficient Product,0
+Biomass Coefficient Straw,0
+Biomass Coefficient Roots,0
+Biomass Coefficient Extraroot,0
+Nitrogen Content In Product,0.007
+Nitrogen Content In Straw,0.02
+Nitrogen Content In Roots,0.01
+Nitrogen Content In Extraroot,0.01
+Nitrogen Fixation,0
+Nitrogen Deposit,5
+Carbon Concentration,0.45
+Yield,5033.1
+Harvest Method,CashCrop
+Nitrogen Fertilizer Rate,0.552
+Phosphorous Fertilizer Rate,0
+Is Irrigated,No
+Irrigation Type,RainFed
+Amount Of Irrigation,0
+Moisture Content Of Crop,0.85
+Moisture Content Of Crop Percentage,85
+PercentageOfStrawReturnedToSoil,100
+PercentageOfRootsReturnedToSoil,100
+PercentageOfProductYieldReturnedToSoil,2
+PercentageOfExtrarootsReturnedToSoil,100
+Is Pesticide Used,No
+Number Of Pesticide Passes,0
+Manure Applied,False
+Amount Of Manure Applied,0
+Manure Application Type,NotSelected
+Manure Animal Source Type,NotSelected
+Manure State Type,NotSelected
+Manure Location Source Type,NotSelected
+Under Sown Crops Used,False
+Crop Is Grazed,FALSE
+Time Period Category String,Current
+Climate Parameter,1.2
+Tillage Factor,1
+Management Factor,1.2
+Plant Carbon In Agricultural Product,346.667602040816
+Carbon Input From Product,6.93335204081633
+Carbon Input From Straw,0
+Carbon Input From Roots,0
+Carbon Input From Extraroots,0
+Size Of First Rotation For Field,1
+Above Ground Carbon Input,6.93335204081633
+Below Ground Carbon Input,0
+Manure Carbon Inputs Per Hectare,0
+Digestate Carbon Inputs Per Hectare,0
+Total Carbon Inputs,6.93335204081633
+Sand,0.65
+Lignin,0
+WFac,0
+TFac,0
+Total Nitrogen Inputs For Ipcc Tier 2,0
+Nitrogen Content,-9
+Above Ground Residue Dry Matter,0
+Below Ground Residue Dry Matter,0
+Fuel Energy,1.8
+Herbicide Energy,0.24
+Fertilizer Blend,Urea
+Fertilizer Application Method,IncorporatedOrPartiallyInjected

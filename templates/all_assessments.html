@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card card-pad">
+  <h2 class="card-title">All Assessments</h2>
+  {% for f in farms %}
+    <a class="card list-card" href="{{ url_for('farm_profile', farm=f.farm_id) }}">
+      <span class="lic">&#127981;</span>
+      <div style="flex:1">
+        <h3 style="font-size:18px">{{ f.farm_name }} — {{ f.farm_type }}</h3>
+        <p>{{ f.annual_mg }} Mg CO&#8322;e/yr · top driver {{ f.decision.hotspots[0].name }}
+           ({{ f.decision.hotspots[0].pct }}%) · intensity {{ f.intensity_kg_per_fpcm }} kg CO&#8322;e/kg FPCM</p>
+      </div>
+    </a>
+  {% endfor %}
+</div>
+{% endblock %}

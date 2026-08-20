@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="split">
+  <div class="card card-pad intro">
+    <h2>What about some suggestions on reducing GHG emission?</h2>
+    <p>These suggestions are generated from your farm's emission hotspots. Each one
+       targets a specific driver and shows the indicative reduction it can deliver —
+       helping you cut emissions while keeping the operation viable.</p>
+    <a class="more" href="#">Read More</a>
+
+    <div style="margin-top:24px">
+      <div class="section-h" style="margin-top:0">Top actions for Farm #{{ farm.farm_id }}</div>
+      {% for r in farm.decision.recommendations %}
+      <div class="card list-card" style="cursor:default">
+        <span class="lic">{{ r.icon }}</span>
+        <div>
+          <h3 style="font-size:17px">{{ r.title }} &nbsp;<span class="chip">{{ r.effect_label }}</span></h3>
+          <p>{{ r.body }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div>
+    {% set cats = [
+      ('&#128161;','Electricity Usage','Reduce energy consumption and improve efficiency'),
+      ('&#128666;','Transport','Optimize vehicles, reduce travel, and shift to cleaner fuels'),
+      ('&#127793;','Farm Operations','Improve practices, reduce waste, and optimize fertilizer use'),
+      ('&#128230;','Product Usage','Choose sustainable products and reduce overall consumption'),
+      ('&#9851;&#65039;','All Combined','Integrate all strategies for maximum GHG reduction') ] %}
+    {% for icon, name, sub in cats %}
+      <a class="card list-card" href="#">
+        <span class="lic">{{ icon|safe }}</span>
+        <div><h3 style="font-size:18px">{{ name }}</h3><p>{{ sub }}</p></div>
+      </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block body %}
+
+<div class="card card-pad intro" style="margin-bottom:18px">
+  <h2>Helping Atlantic Canada farms understand and cut their emissions</h2>
+  <p>CarbonCompass turns <b>Holos CLI</b> greenhouse-gas model outputs into a clear,
+     farmer-friendly dashboard — emission overview, hotspot detection, plain-language
+     recommendations, cross-enterprise comparison and a what-if scenario view — so the
+     numbers behind a farm's footprint become decisions a producer can actually act on.</p>
+</div>
+
+<div class="section-h">&#127919; What we do</div>
+<div class="grid tiles4">
+  <div class="card tile">
+    <div class="tic">&#128202;</div><h3>Read Holos exports</h3>
+    <p>Parse the official Holos CLI CSV files for each farm, no re-keying.</p>
+  </div>
+  <div class="card tile">
+    <div class="tic">&#128293;</div><h3>Find the hotspots</h3>
+    <p>Rank the emission sources so the biggest driver is obvious.</p>
+  </div>
+  <div class="card tile">
+    <div class="tic">&#128161;</div><h3>Recommend actions</h3>
+    <p>Match each hotspot to practical, regionally-relevant mitigations.</p>
+  </div>
+  <div class="card tile">
+    <div class="tic">&#128200;</div><h3>Assess what-if scenarios</h3>
+    <p>Show the indicative effect of those actions before committing.</p>
+  </div>
+</div>
+
+<div class="section-h">&#9881;&#65039; How the workflow fits together</div>
+<div class="card card-pad">
+  <div class="steps">
+    <div class="step"><span class="num">1</span><div><b>Holos CLI</b><p>The farm is modelled in Holos, which exports emissions, production and feed CSVs.</p></div></div>
+    <div class="step"><span class="num">2</span><div><b>Parse &amp; aggregate</b><p>CarbonCompass reads the Farm Total and monthly rows and computes profile metrics.</p></div></div>
+    <div class="step"><span class="num">3</span><div><b>Knowledge-based decision layer</b><p>Hotspots, leading-source statements, recommendations and an illustrative scenario are derived from the parsed output.</p></div></div>
+    <div class="step"><span class="num">4</span><div><b>Decision support</b><p>The producer sees where to focus and the indicative reduction each action can deliver.</p></div></div>
+  </div>
+</div>
+
+<div class="section-h">&#129309; The honest framing</div>
+<div class="card card-pad prose">
+  <p>The decision layer here is a <b>rule-based analytics engine</b> computed directly
+     from the parsed Holos output — hotspot ranking, share-based source statements, a
+     recommendation library and an illustrative what-if. It learns nothing and infers
+     nothing, and that is intentional: every number on screen is traceable back to a
+     Holos figure through an explicit rule, which is the right level of trust for
+     on-farm decision support.</p>
+  <p class="footnote">CarbonCompass · prototype interface · 2026.</p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,7 @@
+﻿{
+  "system": "Wild blueberry",
+  "breed": "Wild lowbush",
+  "hectares": 1.0,
+  "location": "Nova Scotia",
+  "notes": "Real Holos 4 (v4.0.1.131) run, single hectare. Holos has no wild-blueberry crop type; modelled as 'Berries & grapes'. Farm-level emissions transcribed from the per-field output because Holos does not aggregate field emissions into the farm-level CO2E export. Energy CO2 includes upstream CO2."
+}

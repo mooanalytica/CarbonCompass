@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block body %}
+
+<div class="card card-pad intro" style="margin-bottom:18px">
+  <h2>Frequently asked questions</h2>
+  <p>The short answers to what people usually ask about CarbonCompass and the data behind it.</p>
+</div>
+
+<div class="card card-pad">
+  {% set faqs = [
+    ('Does the dashboard learn or infer anything from the data?',
+     'No — and that is deliberate. The decision layer is a rule-based analytics engine computed directly from the parsed Holos output: hotspot ranking, share-based source statements, a recommendation library and an illustrative what-if. Every number is traceable to a Holos figure through an explicit rule.'),
+    ('Where does the data come from?',
+     'From Holos CLI CSV exports placed in the data/ folder. The dashboard parses the Farm Total and monthly rows; it never invents emission figures.'),
+    ('How do I add a new farm or scenario?',
+     'Drop the four Holos CSVs into data/ using the Farm_<id>_... naming with a new id. It appears automatically in All Assessments and the top-bar farm selector.'),
+    ('Which farm categories are supported?',
+     'Dairy, poultry, blueberry and mixed. Each category has a different emission signature (for example, poultry and blueberry have no enteric methane) and the dashboard reflects whatever the CSVs contain.'),
+    ('How accurate are the reduction percentages?',
+     'They are illustrative. The recommendation and scenario figures show the indicative direction and rough scale of each action, not a guaranteed outcome for a specific farm.'),
+    ('Can I export pages for a report?',
+     'Yes. Use your browser print / save-as-PDF — the print stylesheet hides the sidebar and top bar and expands the cards so each page captures cleanly.') ] %}
+  {% for q, a in faqs %}
+    <details class="faq" {{ 'open' if loop.first }}>
+      <summary>{{ q }}</summary>
+      <p>{{ a }}</p>
+    </details>
+  {% endfor %}
+</div>
+
+{% endblock %}

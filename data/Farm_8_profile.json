@@ -1,0 +1,12 @@
+{
+  "system": "Mixed — dairy + blueberry",
+  "breed": "Holstein / lowbush",
+  "herd_size": 55,
+  "hectares": 40,
+  "location": "Nova Scotia",
+  "established": 2001,
+  "milk_fat_pct": 3.71,
+  "milk_protein_pct": 3.5,
+  "_comment": "Synthetic illustration. Milk composition set to the same nominal values as the dairy case so emission intensity is computed on a comparable corrected basis.",
+  "notes": ""
+}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block body %}
+
+<div class="card card-pad intro" style="margin-bottom:18px">
+  <h2>Getting started in a few minutes</h2>
+  <p>CarbonCompass runs in a container, so nothing installs on your machine. Point it at a
+     folder of Holos CSV exports and it does the rest.</p>
+</div>
+
+<div class="section-h">&#128640; Run the dashboard</div>
+<div class="card card-pad">
+  <div class="steps">
+    <div class="step"><span class="num">1</span><div><b>Install Docker Desktop</b><p>The only prerequisite — everything else lives inside the container.</p></div></div>
+    <div class="step"><span class="num">2</span><div><b>Start it up</b>
+      <p>From the project folder run:</p>
+      <pre class="code">docker compose up --build
+# then open http://localhost:5000</pre></div></div>
+    <div class="step"><span class="num">3</span><div><b>Add your farm data</b>
+      <p>Drop the Holos CLI exports into <code>data/</code> using the naming below.
+         A browser refresh picks them up — no rebuild.</p></div></div>
+    <div class="step"><span class="num">4</span><div><b>Switch &amp; explore</b>
+      <p>Use the farm selector in the top bar (or <code>?farm=&lt;id&gt;</code>) to move between
+         scenarios, then read the hotspots and recommendations.</p></div></div>
+  </div>
+</div>
+
+<div class="section-h">&#128193; File naming</div>
+<div class="card card-pad prose">
+  <p>Each farm is identified by the <b>id</b> in its filenames. The emissions file is
+     required; the rest are optional and enrich the dashboard when present.</p>
+  <pre class="code">data/
+  Farm_&lt;id&gt;_CO2EEmissions_FarmenCA.csv         (required — Mg CO₂e, primary)
+  Farm_&lt;id&gt;_EstimatesOfProduction_FarmenCA.csv  (optional — milk / FPCM / manure-N)
+  Farm_&lt;id&gt;_FeedEstimates_FarmenCA.csv          (optional — dry-matter intake)
+  Farm_&lt;id&gt;_GHGEmissions_FarmenCA.csv           (optional — raw gas masses)</pre>
+  <p class="footnote">Add a new scenario by dropping four CSVs with a new id — it appears
+     automatically in All Assessments and the farm selector.</p>
+</div>
+
+{% endblock %}

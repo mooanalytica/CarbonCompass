@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="split">
+  <div class="card card-pad intro">
+    <h2>Let's check your GHG Emission</h2>
+    <p>Pick the farm system that matches your operation. Each assessment reads the
+       Holos CLI emission outputs for that system and turns them into hotspots,
+       leading-source statements and recommendations.</p>
+    <a class="more" href="#">Read More</a>
+  </div>
+
+  <div>
+    {% set types = [
+      ('&#128020;', 'Poultry Farm', 'Layers, Broilers, Turkeys', 'Poultry'),
+      ('&#128004;', 'Dairy Farm', 'Cows, Milk, Breeding', 'Dairy'),
+      ('&#129744;', 'Blueberry Farm', 'Fresh Blueberries, Organic', 'Blueberry'),
+      ('&#127968;', 'Mixed Farm', 'Crops, Livestock, and Poultry', 'Mixed') ] %}
+    {% for icon, name, sub, key in types %}
+      {% set fid = available.get(key) %}
+      <a class="card list-card" href="{{ url_for('farm_profile', farm=fid) if fid else url_for('new_assessment') }}">
+        <span class="lic">{{ icon|safe }}</span>
+        <div>
+          <h3>{{ name }}</h3>
+          <p>{{ sub }}{% if fid %} &nbsp;·&nbsp; data available (Farm #{{ fid }}){% else %} &nbsp;·&nbsp; no data loaded yet{% endif %}</p>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

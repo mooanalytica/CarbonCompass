@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block body %}
+
+<!-- profile stat cards (the production headline + intensity adapt to the farm type) -->
+<div class="grid stats4">
+  <div class="stat green">
+    {% if farm.milk_kg and farm.milk_kg > 0 %}
+      <div class="label">Milk Yield (Annual)</div>
+      <div class="value">{{ '{:,}'.format(farm.milk_kg) }} <small>kg</small></div>
+      <span class="gic">&#129371;</span>
+    {% elif farm.production.harvest_kg and farm.production.harvest_kg > 0 %}
+      <div class="label">Harvest (Annual)</div>
+      <div class="value">{{ '{:,}'.format(farm.production.harvest_kg|round|int) }} <small>kg</small></div>
+      <span class="gic">&#127807;</span>
+    {% elif farm.production.beef_kg and farm.production.beef_kg > 0 %}
+      <div class="label">Beef (Annual)</div>
+      <div class="value">{{ '{:,}'.format(farm.production.beef_kg|round|int) }} <small>kg</small></div>
+      <span class="gic">&#129385;</span>
+    {% else %}
+      <div class="label">Avg Monthly Emissions</div>
+      <div class="value">{{ '{:,}'.format((farm.annual_kg / 12)|round|int) }} <small>kg CO&#8322;e</small></div>
+      <span class="gic">&#128197;</span>
+    {% endif %}
+  </div>
+  <div class="stat blue">
+    <div class="label">Annual Emissions</div>
+    <div class="value">{{ farm.annual_mg }} <small>Mg CO&#8322;e</small></div>
+    <span class="gic">&#127981;</span>
+  </div>
+  <div class="stat amber">
+    {% if farm.fpcm_kg and farm.fpcm_kg > 0 %}
+      <div class="label">Emission Intensity</div>
+      <div class="value">{{ farm.intensity_kg_per_fpcm }} <small>kg CO&#8322;e/kg FPCM</small></div>
+      <span class="gic">&#9729;</span>
+    {% else %}
+      <div class="label">Top Emission Source</div>
+      <div class="value" style="font-size:20px">{{ farm.decision.hotspots[0].name }} <small>{{ farm.decision.hotspots[0].pct }}%</small></div>
+      <span class="gic">&#128293;</span>
+    {% endif %}
+  </div>
+  <div class="stat red">
+    {% if farm.methane_share_pct and farm.methane_share_pct > 0 %}
+      <div class="label">Methane Share</div>
+      <div class="value">{{ farm.methane_share_pct }}%</div>
+      <span class="gic">&#128168;</span>
+    {% else %}
+      <div class="label">Soil N&#8322;O Share</div>
+      <div class="value">{{ ((farm.donut['Soil N₂O'] / farm.annual_mg * 100)|round|int) if farm.annual_mg else 0 }}%</div>
+      <span class="gic">&#129516;</span>
+    {% endif %}
+  </div>
+</div>
+
+<!-- farm profile cards -->
+<div class="section-h">&#127962; Farm Profile</div>
+<div class="grid prof-grid">
+  {% for c in farm.profile_cards %}
+  <div class="card prof-card">
+    <div class="pic">{{ c.icon }}</div>
+    <div class="plabel">{{ c.label }}</div>
+    <div class="pval">{{ c.value }}</div>
+  </div>
+  {% endfor %}
+</div>
+{% if farm.profile.notes %}
+  <p class="footnote" style="margin:-4px 0 4px">{{ farm.profile.notes }}</p>
+{% endif %}
+
+<!-- leading emission sources -->
+<div class="grid" style="margin-top:18px">
+  <div class="card card-pad alarm-card">
+    <h2 class="alarm-title">&#128202; Leading Emission Sources</h2>
+    {% for a in farm.decision.source_statements %}
+      <div class="alarm"><span class="dot {{ a.level }}"></span>{{ a.text }}</div>
+    {% else %}
+      <div class="alarm"><span class="dot green"></span>No source contributes 5% or more of the footprint</div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- recommendation cards -->
+<div class="grid rec3" style="margin-top:18px">
+  {% for r in farm.decision.recommendations %}
+  <div class="card rec">
+    <div class="ric">{{ r.icon }}</div>
+    <h3>{{ r.title }}</h3>
+    <div class="delta">{{ r.effect_label }}</div>
+    <a class="how" href="{{ url_for('get_suggestions', farm=farm.farm_id) }}">See how &#8594;</a>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- my farm data — crop systems (no animals) show land/yield/soil/energy; livestock show herd/feed/manure/production -->
+<div class="section-h">&#128451; My Farm Data</div>
+{% set is_crop = (farm.donut.Enteric == 0 and farm.donut.Manure == 0) %}
+<div class="grid tiles4">
+{% if is_crop %}
+  <div class="card tile">
+    <div class="tic">&#127793;</div><h3>{% if farm.profile.hectares %}Cultivated Area{% else %}Crop System{% endif %}</h3>
+    <p>{{ farm.farm_type }}</p>
+    <div class="v">{% if farm.profile.hectares %}{{ farm.profile.hectares }} ha{% else %}{{ farm.farm_type }}{% endif %}</div>
+  </div>
+  <div class="card tile">
+    <div class="tic">&#127807;</div><h3>Harvest</h3>
+    <p>Annual yield</p>
+    <div class="v">{{ '{:,}'.format(farm.production.get('harvest_kg',0)|round(0)|int) }} kg</div>
+  </div>
+  <div class="card tile">
+    <div class="tic">&#129514;</div><h3>Soil &amp; Fertiliser</h3>
+    <p>Soil N&#8322;O emissions</p>
+    <div class="v">{{ farm.donut['Soil N₂O'] }} Mg CO&#8322;e</div>
+  </div>
+  <div class="card tile">
+    <div class="tic">&#9889;</div><h3>Energy Use</h3>
+    <p>Energy CO&#8322; emissions</p>
+    <div class="v">{{ farm.donut['Energy'] }} Mg CO&#8322;e</div>
+  </div>
+{% else %}
+  <div class="card tile">
+    <div class="tic">&#127981;</div><h3>Animal Records</h3>
+    <p>{{ farm.farm_type }} system</p>
+    <div class="v">{% if farm.feed_dmi %}{{ farm.feed_dmi|length }} groups tracked{% else %}&#8212;{% endif %}</div>
+  </div>
+  <div class="card tile">
+    <div class="tic">&#127860;</div><h3>Feed Data</h3>
+    <p>Avg dry-matter intake</p>
+    {% set dmi = farm.feed_dmi.values()|list %}
+    <div class="v">{% if dmi %}{{ ((dmi|sum)/(dmi|length))|round(2) }} kg/head/day{% else %}&#8212;{% endif %}</div>
+  </div>
+  <div class="card tile">
+    <div class="tic">&#128169;</div><h3>Manure Management</h3>
+    <p>Manure CH&#8322; emissions</p>
+    <div class="v">{{ farm.donut['Manure'] }} Mg CO&#8322;e</div>
+  </div>
+  <div class="card tile">
+    {% if farm.fpcm_kg and farm.fpcm_kg > 0 %}
+      <div class="tic">&#128200;</div><h3>Production Data</h3>
+      <p>FPCM (annual)</p>
+      <div class="v">{{ '{:,}'.format(farm.fpcm_kg) }} kg</div>
+    {% elif farm.production.get('harvest_kg',0) > 0 %}
+      <div class="tic">&#127807;</div><h3>Production Data</h3>
+      <p>Harvest (annual)</p>
+      <div class="v">{{ '{:,}'.format(farm.production.get('harvest_kg',0)|round(0)|int) }} kg</div>
+    {% else %}
+      <div class="tic">&#9889;</div><h3>Energy Use</h3>
+      <p>Energy CO&#8322; emissions</p>
+      <div class="v">{{ farm.donut['Energy'] }} Mg CO&#8322;e</div>
+    {% endif %}
+  </div>
+{% endif %}
+</div>
+
+{% endblock %}

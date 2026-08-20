@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarbonCompass · {{ title }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<!-- Chart.js 4.4.1, vendored locally so a figure capture never depends on a CDN.
+     sha256 d2af8974e95271638772e9e9524db5b9a6f58d6ec2d5d781400447b4a31c681e
+     See static/js/VENDOR.md for provenance and how to re-verify. -->
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ---------- sidebar ---------- -->
+  <aside class="sidebar">
+    <a class="side-home" href="{{ url_for('home') }}"><span class="ic">&#127968;</span> Home</a>
+    <div class="menu-label">MENU</div>
+    <nav class="nav">
+      <a href="{{ url_for('all_assessments', farm=current_farm) }}" class="{{ 'active' if active=='all' }}"><span class="ic">&#128202;</span> All Assessments</a>
+      <a href="{{ url_for('new_assessment') }}" class="{{ 'active' if active=='new' }}"><span class="ic">&#128196;</span> New Assessment</a>
+      <a href="{{ url_for('get_suggestions', farm=current_farm) }}" class="{{ 'active' if active=='suggest' }}"><span class="ic">&#128161;</span> Get Suggestions</a>
+      <a href="{{ url_for('what_if_scenario', farm=current_farm) }}" class="{{ 'active' if active=='scenario' }}"><span class="ic">&#128200;</span> What-if Scenario Assessment</a>
+      <a href="{{ url_for('about') }}" class="{{ 'active' if active=='about' }}"><span class="ic">&#9432;</span> About Us</a>
+      <a href="{{ url_for('features') }}" class="{{ 'active' if active=='features' }}"><span class="ic">&#9881;</span> Features</a>
+      <a href="{{ url_for('getting_started') }}" class="{{ 'active' if active=='started' }}"><span class="ic">&#9654;</span> Getting Started</a>
+      <a href="{{ url_for('contact') }}" class="{{ 'active' if active=='contact' }}"><span class="ic">&#9993;</span> Contact Us</a>
+      <a href="{{ url_for('faqs') }}" class="{{ 'active' if active=='faqs' }}"><span class="ic">&#10067;</span> FAQs</a>
+      <a href="{{ url_for('feedbacks') }}" class="{{ 'active' if active=='feedbacks' }}"><span class="ic">&#128172;</span> Feedbacks</a>
+    </nav>
+    <button class="side-collapse" title="Collapse sidebar" aria-label="Collapse sidebar"
+            onclick="document.body.classList.toggle('side-collapsed')">&#10094;</button>
+  </aside>
+
+  <!-- ---------- main ---------- -->
+  <div class="main">
+    <div class="topbar">
+      <form class="search" onsubmit="return false">
+        <input type="text" placeholder="Search for...">
+        <button type="submit" aria-label="Search">&#128269;</button>
+      </form>
+      {% if farm_meta %}
+      <label class="farm-switch" title="Switch farm / scenario">
+        <span class="fs-ic" aria-hidden="true">&#127806;</span>
+        <select id="farmSelect" aria-label="Select farm scenario">
+          {% for m in farm_meta %}
+            <option value="{{ m.id }}" {{ 'selected' if m.id == current_farm }}>{{ m.name }} &mdash; {{ m.type }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      {% endif %}
+      <span class="spacer"></span>
+      <span class="icon-btn" title="Notifications">&#128276;<span class="badge">1</span></span>
+      <span class="icon-btn" title="Messages">&#9993;<span class="badge">1</span></span>
+      <span class="user">Farmer X <span class="avatar">&#128100;</span></span>
+    </div>
+
+    <div class="content">
+      <div class="content-head">
+        <div class="brand">CarbonCompass<small>Atlantic Canada</small></div>
+        <h1 class="page-title">{{ title }}</h1>
+        <a class="btn-profile" href="{{ url_for('farm_profile', farm=farm.farm_id if farm else current_farm) }}">&#128668; My Farm Profile</a>
+      </div>
+
+      {% block body %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% block scripts %}{% endblock %}
+<script>
+// Topbar farm/scenario switcher: reload the current page with ?farm=<id>.
+(function () {
+  var sel = document.getElementById('farmSelect');
+  if (!sel) return;
+  sel.addEventListener('change', function () {
+    var url = new URL(window.location.href);
+    url.searchParams.set('farm', this.value);
+    window.location.assign(url.pathname + '?' + url.searchParams.toString());
+  });
+})();
+</script>
+</body>
+</html>

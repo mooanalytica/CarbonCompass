@@ -1,0 +1,33 @@
+﻿Farm Name,Component Category,Component Name ,Component Group Name,Month,Year,Dry Matter Intake (kg head^-1 day^-1)
+Farm #2_Farm
+,Dairy cattle,
+,,Dairycattle,
+,,,Dairyheifers,
+,,,,March,2026,17.3842,
+,,,,April,2026,17.8248,
+,,,,,,35.209,
+
+,,,Dairylactating,
+,,,,January,2025,22.2159,
+,,,,February,2025,22.2159,
+,,,,March,2025,22.2159,
+,,,,April,2025,22.2159,
+,,,,May,2025,22.2159,
+,,,,June,2025,22.2159,
+,,,,July,2025,22.2159,
+,,,,August,2025,22.2159,
+,,,,September,2025,22.2159,
+,,,,October,2025,22.2159,
+,,,,November,2025,22.2159,
+,,,,,,244.375,
+
+,,,Dairycalves,
+,,,,January,2025,0.8737,
+,,,,,,0.8737,
+
+,,,Dairydry,
+,,,,November,2025,7.3529,
+,,,,December,2025,7.3529,
+,,,,January,2026,7.3529,
+,,,,,,22.0587,
+

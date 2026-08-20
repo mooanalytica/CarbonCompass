@@ -1,0 +1,25 @@
+farm_id,case,enterprise_type,source,export_file,gas_mass_export_file,raw_gas_kg,raw_gas_units,co2e_kg,co2e_units,share_pct,provenance_note
+2,dairy,Dairy,Enteric CH₄,Farm_2_CO2EEmissions_FarmenCA.csv,Farm_2_GHGEmissions_FarmenCA.csv,2880.5938,kg,80656.6000,kg CO2e,71.155492,
+2,dairy,Dairy,Manure CH₄,Farm_2_CO2EEmissions_FarmenCA.csv,Farm_2_GHGEmissions_FarmenCA.csv,165.3996,kg,4631.2000,kg CO2e,4.085658,
+2,dairy,Dairy,Direct N₂O,Farm_2_CO2EEmissions_FarmenCA.csv,Farm_2_GHGEmissions_FarmenCA.csv,44.8201,kg,12235.9000,kg CO2e,10.794547,
+2,dairy,Dairy,Indirect N₂O,Farm_2_CO2EEmissions_FarmenCA.csv,Farm_2_GHGEmissions_FarmenCA.csv,16.856,kg,4601.7000,kg CO2e,4.059633,
+2,dairy,Dairy,Energy CO₂,Farm_2_CO2EEmissions_FarmenCA.csv,Farm_2_GHGEmissions_FarmenCA.csv,11227.2088,kg,11227.2000,kg CO2e,9.904669,
+2,dairy,Dairy,TOTAL (Sub-total column),Farm_2_CO2EEmissions_FarmenCA.csv,,,,113352.6000,kg CO2e,100.000000,
+4,poultry,Poultry,Enteric CH₄,Farm_4_CO2EEmissions_Farm-en-CA.csv,Farm_4_GHGEmissions_Farm-en-CA.csv,0,kg,0,kg CO2e,0.000000,
+4,poultry,Poultry,Manure CH₄,Farm_4_CO2EEmissions_Farm-en-CA.csv,Farm_4_GHGEmissions_Farm-en-CA.csv,852.6876,kg,23875.3000,kg CO2e,18.667249,
+4,poultry,Poultry,Direct N₂O,Farm_4_CO2EEmissions_Farm-en-CA.csv,Farm_4_GHGEmissions_Farm-en-CA.csv,35.6654,kg,9736.7000,kg CO2e,7.612780,
+4,poultry,Poultry,Indirect N₂O,Farm_4_CO2EEmissions_Farm-en-CA.csv,Farm_4_GHGEmissions_Farm-en-CA.csv,87.4731,kg,23880.2000,kg CO2e,18.671081,
+4,poultry,Poultry,Energy CO₂,Farm_4_CO2EEmissions_Farm-en-CA.csv,Farm_4_GHGEmissions_Farm-en-CA.csv,70407.3488,kg,70407.3000,kg CO2e,55.048968,
+4,poultry,Poultry,TOTAL (Sub-total column),Farm_4_CO2EEmissions_Farm-en-CA.csv,,,,127899.4000,kg CO2e,100.000000,
+6,blueberry,Blueberry (wild lowbush),Enteric CH₄,Farm_6_CO2EEmissions_Farm-en-CA.csv,,,,0,kg CO2e ha^-1,0.000000,transcribed from the HOLOS per-field output by verification/build_blueberry_csv.py; N2O converted with GWP 273; NOT present in data/ - the app's Farm 6 is the synthetic sample
+6,blueberry,Blueberry (wild lowbush),Manure CH₄,Farm_6_CO2EEmissions_Farm-en-CA.csv,,,,0,kg CO2e ha^-1,0.000000,transcribed from the HOLOS per-field output by verification/build_blueberry_csv.py; N2O converted with GWP 273; NOT present in data/ - the app's Farm 6 is the synthetic sample
+6,blueberry,Blueberry (wild lowbush),Direct N₂O,Farm_6_CO2EEmissions_Farm-en-CA.csv,,0.0513,kg N2O ha^-1,14.0049000,kg CO2e ha^-1,9.200119,transcribed from the HOLOS per-field output by verification/build_blueberry_csv.py; N2O converted with GWP 273; NOT present in data/ - the app's Farm 6 is the synthetic sample
+6,blueberry,Blueberry (wild lowbush),Indirect N₂O,Farm_6_CO2EEmissions_Farm-en-CA.csv,,0.0371,kg N2O ha^-1,10.1283000,kg CO2e ha^-1,6.653498,transcribed from the HOLOS per-field output by verification/build_blueberry_csv.py; N2O converted with GWP 273; NOT present in data/ - the app's Farm 6 is the synthetic sample
+6,blueberry,Blueberry (wild lowbush),Energy CO₂,Farm_6_CO2EEmissions_Farm-en-CA.csv,,128.0920,kg CO2 ha^-1 (126.880 + 1.212 upstream),128.0920000,kg CO2e ha^-1,84.146383,transcribed from the HOLOS per-field output by verification/build_blueberry_csv.py; N2O converted with GWP 273; NOT present in data/ - the app's Farm 6 is the synthetic sample
+6,blueberry,Blueberry (wild lowbush),TOTAL (Sub-total column),Farm_6_CO2EEmissions_Farm-en-CA.csv,,,,152.2252000,kg CO2e ha^-1,100.000000,transcribed from the HOLOS per-field output by verification/build_blueberry_csv.py; N2O converted with GWP 273; NOT present in data/ - the app's Farm 6 is the synthetic sample
+8,mixed,Mixed (dairy + blueberry),Enteric CH₄,Farm_8_CO2EEmissions_FarmenCA.csv,,,,60000.0,kg CO2e,63.157895,SYNTHETIC - hand-chosen constants in make_sample_data.py FARMS['8']
+8,mixed,Mixed (dairy + blueberry),Manure CH₄,Farm_8_CO2EEmissions_FarmenCA.csv,,,,4000.0,kg CO2e,4.210526,SYNTHETIC - hand-chosen constants in make_sample_data.py FARMS['8']
+8,mixed,Mixed (dairy + blueberry),Direct N₂O,Farm_8_CO2EEmissions_FarmenCA.csv,,0.0513,kg N2O ha^-1,12000.0,kg CO2e,12.631579,SYNTHETIC - hand-chosen constants in make_sample_data.py FARMS['8']
+8,mixed,Mixed (dairy + blueberry),Indirect N₂O,Farm_8_CO2EEmissions_FarmenCA.csv,,0.0371,kg N2O ha^-1,5000.0,kg CO2e,5.263158,SYNTHETIC - hand-chosen constants in make_sample_data.py FARMS['8']
+8,mixed,Mixed (dairy + blueberry),Energy CO₂,Farm_8_CO2EEmissions_FarmenCA.csv,,128.0920,kg CO2 ha^-1 (126.880 + 1.212 upstream),14000.0,kg CO2e,14.736842,SYNTHETIC - hand-chosen constants in make_sample_data.py FARMS['8']
+8,mixed,Mixed (dairy + blueberry),TOTAL (Sub-total column),Farm_8_CO2EEmissions_FarmenCA.csv,,,,95000.0,kg CO2e,100.000000,SYNTHETIC - hand-chosen constants in make_sample_data.py FARMS['8']

@@ -1,0 +1,60 @@
+﻿Farm Name,Component Category,Component Name ,Component Group Name,Month,Harvest (kg),Area (kg),Land Applied Manure (kg N),Beef (kg),Lamb (kg),Milk (kg),FPCM (kg),
+Farm #5_Farm
+,Poultry,
+,,Broilers,
+,,,Broilers,
+,,,,January,N/A,N/A,2472.2886,N/A,N/A,N/A,N/A,
+,,,,February,N/A,N/A,1434.445,N/A,N/A,N/A,N/A,
+,,,,All Months,N/A,N/A,3906.7336,N/A,N/A,N/A,N/A,
+
+,,,Broilers,
+,,,,January,N/A,N/A,26.9023,N/A,N/A,N/A,N/A,
+,,,,February,N/A,N/A,70.546,N/A,N/A,N/A,N/A,
+,,,,March,N/A,N/A,116.9613,N/A,N/A,N/A,N/A,
+,,,,April,N/A,N/A,87.6399,N/A,N/A,N/A,N/A,
+,,,,May,N/A,N/A,116.6424,N/A,N/A,N/A,N/A,
+,,,,June,N/A,N/A,132.9133,N/A,N/A,N/A,N/A,
+,,,,July,N/A,N/A,167.232,N/A,N/A,N/A,N/A,
+,,,,August,N/A,N/A,193.1426,N/A,N/A,N/A,N/A,
+,,,,September,N/A,N/A,211.7101,N/A,N/A,N/A,N/A,
+,,,,October,N/A,N/A,244.684,N/A,N/A,N/A,N/A,
+,,,,November,N/A,N/A,262.2033,N/A,N/A,N/A,N/A,
+,,,,December,N/A,N/A,297.3942,N/A,N/A,N/A,N/A,
+,,,,All Months,N/A,N/A,1927.9714,N/A,N/A,N/A,N/A,
+
+,,,BroilersTotals,N/A,N/A,N/A,5834.705,N/A,N/A,N/A,N/A,
+
+,,Layers,
+,,,Layers,
+,,,,All Months,N/A,N/A,26251.3064,N/A,N/A,N/A,N/A,
+
+,,,LayersTotals,N/A,N/A,N/A,26251.3064,N/A,N/A,N/A,N/A,
+
+,,Toms,
+,,,Toms,
+,,,,All Months,N/A,N/A,40126.4499,N/A,N/A,N/A,N/A,
+
+,,,YoungTomTotals,N/A,N/A,N/A,40126.4499,N/A,N/A,N/A,N/A,
+
+,,Toms,
+,,,Tomsgroup#2,
+,,,,All Months,N/A,N/A,1027.8879,N/A,N/A,N/A,N/A,
+
+,,,TomTotals,N/A,N/A,N/A,1027.8879,N/A,N/A,N/A,N/A,
+
+,,Turkey hens,
+,,,Turkeyhens,
+,,,,All Months,N/A,N/A,1910.7833,N/A,N/A,N/A,N/A,
+
+,,,YoungTurkeyHenTotals,N/A,N/A,N/A,1910.7833,N/A,N/A,N/A,N/A,
+
+,,Turkey hens,
+,,,Turkeyhensgroup#2,
+,,,,All Months,N/A,N/A,1027.8879,N/A,N/A,N/A,N/A,
+
+,,,TurkeyHenTotals,N/A,N/A,N/A,1027.8879,N/A,N/A,N/A,N/A,
+
+,,PoultryTotals,N/A,N/A,N/A,N/A,76179.0206,N/A,N/A,N/A,N/A,
+
+,,Farm Total,N/A,N/A,N/A,N/A,76179.0206,0,0,0,0,
+

@@ -1,0 +1,33 @@
+﻿case,source,baseline,improved_practices,units
+dairy,Enteric CH₄,80656.600000,69364.676000,kg CO2e
+dairy,Manure CH₄,4631.200000,4631.200000,kg CO2e
+dairy,Direct N₂O,12235.900000,12235.900000,kg CO2e
+dairy,Indirect N₂O,4601.700000,4601.700000,kg CO2e
+dairy,Energy CO₂,11227.200000,11227.200000,kg CO2e
+dairy,TOTAL,113352.600000,102060.676000,kg CO2e
+dairy,REDUCTION_PCT,,9.961769,%
+dairy,SURFACED_ACTIONS,,Improve feed digestibility,
+poultry,Enteric CH₄,0.000000,0.000000,kg CO2e
+poultry,Manure CH₄,23875.300000,23875.300000,kg CO2e
+poultry,Direct N₂O,9736.700000,9736.700000,kg CO2e
+poultry,Indirect N₂O,23880.200000,23880.200000,kg CO2e
+poultry,Energy CO₂,70407.300000,70407.300000,kg CO2e
+poultry,TOTAL,127899.500000,127899.500000,kg CO2e
+poultry,REDUCTION_PCT,,0.000000,%
+poultry,SURFACED_ACTIONS,,,
+blueberry,Enteric CH₄,0.000000,0.000000,kg CO2e ha^-1
+blueberry,Manure CH₄,0.000000,0.000000,kg CO2e ha^-1
+blueberry,Direct N₂O,14.004900,14.004900,kg CO2e ha^-1
+blueberry,Indirect N₂O,10.128300,10.128300,kg CO2e ha^-1
+blueberry,Energy CO₂,128.092000,128.092000,kg CO2e ha^-1
+blueberry,TOTAL,152.225200,152.225200,kg CO2e ha^-1
+blueberry,REDUCTION_PCT,,0.000000,%
+blueberry,SURFACED_ACTIONS,,,
+mixed_synthetic,Enteric CH₄,60000.000000,51600.000000,kg CO2e
+mixed_synthetic,Manure CH₄,4000.000000,4000.000000,kg CO2e
+mixed_synthetic,Direct N₂O,12000.000000,12000.000000,kg CO2e
+mixed_synthetic,Indirect N₂O,5000.000000,5000.000000,kg CO2e
+mixed_synthetic,Energy CO₂,14000.000000,14000.000000,kg CO2e
+mixed_synthetic,TOTAL,95000.000000,86600.000000,kg CO2e
+mixed_synthetic,REDUCTION_PCT,,8.842105,%
+mixed_synthetic,SURFACED_ACTIONS,,Improve feed digestibility,

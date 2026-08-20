@@ -1,0 +1,42 @@
+﻿Farm Name,Component Category,Component Name ,Component Group Name,Month,Harvest (kg),Area (kg),Land Applied Manure (kg N),Beef (kg),Lamb (kg),Milk (kg),FPCM (kg),
+Farm #2_Farm
+,Dairy cattle,
+,,Dairy heifers,
+,,,Dairyheifers,
+,,,,All Months,N/A,N/A,3526.2557,N/A,N/A,0,0,
+
+,,,DairyHeifersTotals,N/A,N/A,N/A,3526.2557,N/A,N/A,0,0,
+
+,,Dairy lactating,
+,,,Dairylactating,
+,,,,January,N/A,N/A,3224.0941,N/A,N/A,19592,8911.8694,
+,,,,February,N/A,N/A,8309.5012,N/A,N/A,17696,8049.4814,
+,,,,March,N/A,N/A,15098.7502,N/A,N/A,19592,8911.8694,
+,,,,April,N/A,N/A,20346.012,N/A,N/A,18960,8624.4067,
+,,,,May,N/A,N/A,25599.8262,N/A,N/A,18960,8624.4067,
+,,,,June,N/A,N/A,30417.9821,N/A,N/A,18960,8624.4067,
+,,,,July,N/A,N/A,34797.6634,N/A,N/A,18960,8624.4067,
+,,,,August,N/A,N/A,40406.0505,N/A,N/A,19592,8911.8694,
+,,,,September,N/A,N/A,43466.135,N/A,N/A,18960,8624.4067,
+,,,,October,N/A,N/A,49753.6148,N/A,N/A,19592,8911.8694,
+,,,,November,N/A,N/A,5091.0113,N/A,N/A,1896,862.9146,
+,,,,All Months,N/A,N/A,276510.6407,N/A,N/A,192760,87681.907,
+
+,,,DairyLactatingCowTotals,N/A,N/A,N/A,276510.6407,N/A,N/A,192760,87681.907,
+
+,,Dairy calves,
+,,,Dairycalves,
+,,,,All Months,N/A,N/A,581.955,N/A,N/A,0,0,
+
+,,,DairyCalvesTotals,N/A,N/A,N/A,581.955,N/A,N/A,0,0,
+
+,,Dairy dry,
+,,,Dairydry,
+,,,,All Months,N/A,N/A,4733.8431,N/A,N/A,0,0,
+
+,,,DairyDryCowTotals,N/A,N/A,N/A,4733.8431,N/A,N/A,0,0,
+
+,,DairyTotals,N/A,N/A,N/A,N/A,285352.6945,N/A,N/A,192760,87681.907,
+
+,,Farm Total,N/A,N/A,N/A,N/A,285352.6945,0,0,192760,87681.907,
+
