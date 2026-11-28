@@ -1,27 +1,3 @@
-"""
-data_loader.py
-==============
-Reads Holos CLI CSV exports from the ./data folder and turns them into a clean
-dictionary the dashboard pages can render.
-
-Holos exports are awkward: a UTF-8 BOM, \\r\\n line endings, an indented
-hierarchy (Category -> Component -> Group -> monthly rows) made of leading empty
-cells, and 'Totals' / 'Farm Total' summary rows. This module walks that layout
-by column position and extracts (a) the Farm Total row and (b) the monthly
-series, then computes farm-profile metrics and a rule-based, knowledge-based
-decision layer on top. Nothing here is trained or inferred: every output is a
-documented rule applied to a parsed Holos value.
-
-File naming convention (all live in ./data):
-    Farm_<id>_CO2EEmissions_FarmenCA.csv      <- emissions in Mg CO2e (primary)
-    Farm_<id>_GHGEmissions_FarmenCA.csv       <- raw gas masses (kg)
-    Farm_<id>_EstimatesOfProduction_FarmenCA.csv
-    Farm_<id>_FeedEstimates_FarmenCA.csv
-
-To add a new scenario/farm: drop its four CSVs in ./data using the same naming
-(e.g. Farm_5_CO2EEmissions_FarmenCA.csv) and it appears automatically.
-"""
-
 import csv
 import glob
 import json
@@ -36,16 +12,13 @@ MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
                 "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
-# ---------------------------------------------------------------- helpers
 def _rows(path):
-    """Yield rows as lists of stripped strings; tolerates BOM and \\r\\n."""
     with open(path, newline="", encoding="utf-8-sig") as fh:
         for r in csv.reader(fh):
             yield [c.strip() for c in r]
 
 
 def _num(v):
-    """Parse a Holos numeric cell. '---', 'N/A', '' -> 0.0."""
     if v is None:
         return 0.0
     v = v.strip()
@@ -62,7 +35,6 @@ def _is_month(cell):
 
 
 def _header_index(header):
-    """Map a clean column-name -> index, ignoring trailing blank columns."""
     idx = {}
     for i, name in enumerate(header):
         if name:
@@ -71,7 +43,6 @@ def _header_index(header):
 
 
 def _find_total_row(path, label="Farm Total"):
-    """Return the row (list) whose any cell == label, else None."""
     for r in _rows(path):
         if any(c == label for c in r):
             return r
@@ -79,7 +50,6 @@ def _find_total_row(path, label="Farm Total"):
 
 
 def _find_total_in(rows, label="Farm Total"):
-    """Like _find_total_row but searches an already-read list of rows."""
     for r in rows:
         if any(c == label for c in r):
             return r
@@ -87,13 +57,6 @@ def _find_total_in(rows, label="Farm Total"):
 
 
 def _section_for_farm(rows, farm_id):
-    """Scope rows to a single farm's block.
-
-    Some Holos exports concatenate several 'Farm #<id>_...' blocks (each with its
-    own 'Farm Total') into one file. When that happens, return only the block whose
-    marker matches farm_id, with the header row kept on front. Single-farm files —
-    the common case — are returned unchanged so existing behaviour is preserved.
-    """
     starts = [i for i, r in enumerate(rows) if r and r[0].startswith("Farm #")]
     if len(starts) <= 1:
         return rows
@@ -102,11 +65,10 @@ def _section_for_farm(rows, farm_id):
         if rows[i][0].startswith(marker):
             end = starts[k + 1] if k + 1 < len(starts) else len(rows)
             return rows[:1] + rows[i:end]
-    return rows  # id not present as its own block -> leave unchanged
+    return rows
 
 
 def discover_farms(data_dir=DATA_DIR):
-    """Return sorted list of farm ids present in the data folder."""
     ids = set()
     for p in glob.glob(os.path.join(data_dir, "Farm_*_*.csv")):
         m = re.match(r"Farm_([^_]+)_", os.path.basename(p))
@@ -119,27 +81,20 @@ def _farm_file(farm_id, token, data_dir=DATA_DIR):
     hits = glob.glob(os.path.join(data_dir, f"Farm_{farm_id}_{token}_*.csv"))
     if not hits:
         return None
-    # If several files match the same id+token (e.g. a freshly dropped real
-    # Holos export sitting next to an older sample), prefer the newest one so
-    # real data wins as soon as it lands.
     return max(hits, key=os.path.getmtime)
 
 
 def _profile_file(farm_id, data_dir=DATA_DIR):
-    """Optional Farm_<id>_profile.json (herd size, breed, system, ...)."""
     p = os.path.join(data_dir, f"Farm_{farm_id}_profile.json")
     return p if os.path.exists(p) else None
 
 
 def _costs_file(farm_id, data_dir=DATA_DIR):
-    """Optional Farm_<id>_Costs.csv (item, monthly_value, income/expenditure)."""
     hits = glob.glob(os.path.join(data_dir, f"Farm_{farm_id}_Costs*.csv"))
     return hits[0] if hits else None
 
 
 def discover_farm_meta(data_dir=DATA_DIR):
-    """Lightweight id/type/name for every farm — used to label the topbar
-    scenario dropdown without parsing each farm in full on every request."""
     out = []
     for fid in discover_farms(data_dir):
         co2e = _farm_file(fid, "CO2EEmissions", data_dir)
@@ -153,8 +108,6 @@ def discover_farm_meta(data_dir=DATA_DIR):
     return out
 
 
-# ---------------------------------------------------------------- parsers
-# CO2E emission columns (clean names as they appear in the header)
 CO2E_COLS = {
     "enteric":  "Enteric CH4 (Mg C02e)",
     "manure":   "Manure CH4 (Mg C02e)",
@@ -166,14 +119,12 @@ CO2E_COLS = {
 
 
 def parse_co2e(path, farm_id=None):
-    """Parse the CO2E emissions file -> annual sources + monthly subtotal."""
     rows = list(_rows(path))
     if farm_id is not None:
         rows = _section_for_farm(rows, farm_id)
     header = rows[0]
     idx = _header_index(header)
 
-    # column indices (fall back to fixed positions if header text drifts)
     def col(key, default):
         name = CO2E_COLS[key]
         return idx.get(name, default)
@@ -203,10 +154,6 @@ def parse_co2e(path, farm_id=None):
     if not annual_total:
         annual_total = sum(monthly.values())
 
-    # No rounding here. Values are carried at full precision and rounded only
-    # where they are formatted for display, so nothing compounds. Rounding to a
-    # fixed number of Mg decimals costs real precision on a per-hectare crop
-    # case, whose whole footprint is a fraction of one Mg.
     return {
         "sources_mg": sources,
         "annual_mg": annual_total,
@@ -215,7 +162,6 @@ def parse_co2e(path, farm_id=None):
 
 
 def parse_production(path, farm_id=None):
-    """Pull annual milk, FPCM, land-applied manure N from the Farm Total row."""
     rows = list(_rows(path))
     if farm_id is not None:
         rows = _section_for_farm(rows, farm_id)
@@ -236,7 +182,6 @@ def parse_production(path, farm_id=None):
 
 
 def parse_feed(path, farm_id=None):
-    """Average dry-matter intake per group (kg/head/day)."""
     rows = list(_rows(path))
     if farm_id is not None:
         rows = _section_for_farm(rows, farm_id)
@@ -247,7 +192,6 @@ def parse_feed(path, farm_id=None):
     current = None
     for r in rows:
         if len(r) <= max(month_i, dmi_i):
-            # could be a group header (group name at index 3)
             if len(r) > 3 and r[3] and not (len(r) > month_i and _is_month(r[month_i])):
                 current = r[3]
             continue
@@ -257,27 +201,10 @@ def parse_feed(path, farm_id=None):
 
 
 def fpcm_from_milk(milk_kg, fat_pct, protein_pct):
-    """Fat-and-protein-corrected milk from the documented correction equation.
-
-    FPCM = milk x (0.1226 * fat% + 0.0776 * true protein% + 0.2534)
-
-    Holos exports an FPCM column, but on these runs it reflects only the fat term
-    and so implies a milk-to-FPCM ratio near 0.45 - well outside the physically
-    expected 0.95-1.15. Where the farm's milk composition is available the value
-    is recomputed here. Composition is not in the Holos CSV, so it is read from
-    the optional profile side-file:
-        {"milk_fat_pct": 3.71, "milk_protein_pct": 3.5}
-    """
     return milk_kg * (0.1226 * fat_pct + 0.0776 * protein_pct + 0.2534)
 
 
 def load_profile(farm_id, data_dir=DATA_DIR):
-    """Read the optional Farm_<id>_profile.json. Returns {} when absent or bad.
-
-    Holos does not export farm metadata such as herd size or breed, so this
-    small side-file lets the profile page show those cards when available.
-    Example: {"system": "Dairy", "breed": "Holstein", "herd_size": 180}
-    """
     p = _profile_file(farm_id, data_dir)
     if not p:
         return {}
@@ -290,11 +217,6 @@ def load_profile(farm_id, data_dir=DATA_DIR):
 
 
 def _profile_cards(profile, ftype):
-    """Turn the profile dict into a list of display cards for the profile page.
-
-    Always emits a System card (from the profile or the inferred farm type) so
-    the section never looks empty; everything else is shown only when present.
-    """
     cards = []
 
     def add(icon, label, val, unit=""):
@@ -313,7 +235,6 @@ def _profile_cards(profile, ftype):
     add("\U0001F4C5", "Established", profile.get("established"))
     add("\U0001F69C", "Operator", profile.get("operator"))
 
-    # arbitrary extra metrics: [{"label":..,"value":..,"unit":..,"icon":..}]
     for m in profile.get("metrics", []):
         if isinstance(m, dict) and m.get("label"):
             unit = m.get("unit", "")
@@ -325,12 +246,6 @@ def _profile_cards(profile, ftype):
 
 
 def parse_costs(path):
-    """Parse the optional Farm_<id>_Costs.csv -> items + income/expenditure totals.
-
-    Expected columns (header row optional): item, monthly_value, category
-    where category is 'income' or 'expenditure' (anything starting 'inc' counts
-    as income). Returns a dict the Home page renders as the Cost Analysis card.
-    """
     items = []
     for r in _rows(path):
         if not r or len(r) < 2:
@@ -338,7 +253,6 @@ def parse_costs(path):
         item = (r[0] or "").strip()
         if not item:
             continue
-        # skip a header row if present
         if item.lower() in ("item", "name", "description") and not _num(r[1]):
             continue
         val = _num(r[1])
@@ -349,8 +263,6 @@ def parse_costs(path):
     income = sum(i["value"] for i in items if i["category"] == "income")
     expend = sum(i["value"] for i in items if i["category"] == "expenditure")
     return {
-        # NB: key is "rows" (not "items") so templates can use farm.costs.rows
-        # without colliding with the dict's built-in .items method in Jinja.
         "rows": items,
         "income_total": round(income, 2),
         "expenditure_total": round(expend, 2),
@@ -360,10 +272,6 @@ def parse_costs(path):
 
 
 def infer_farm_type(co2e_path, farm_id=None):
-    """Infer a friendly farm type from the component categories present.
-
-    Returns 'Mixed' when two or more distinct enterprises appear in one file.
-    """
     rows = list(_rows(co2e_path))
     if farm_id is not None:
         rows = _section_for_farm(rows, farm_id)
@@ -386,9 +294,6 @@ def infer_farm_type(co2e_path, farm_id=None):
     return "Mixed"
 
 
-# ------------------------------------------------- knowledge-based decision layer
-# Rule-based decision support computed FROM the parsed Holos output. Nothing is
-# trained, fitted or inferred; each output traces to a rule stated in this module.
 REC_LIBRARY = {
     "Enteric CH\u2084": [
         ("\U0001F331", "Improve feed digestibility",
@@ -420,10 +325,6 @@ REC_LIBRARY = {
     ],
 }
 
-# Display names used to describe what each source contributes to the footprint.
-# The statements built from these are COMPOSITIONAL, not exceedance warnings: the
-# framework holds no validated benchmark against which a farm could be judged
-# high or low, so no wording here may imply one.
 SOURCE_LABELS = {
     "Enteric CH\u2084":  "Enteric methane",
     "Manure CH\u2084":   "Manure methane",
@@ -434,19 +335,11 @@ SOURCE_LABELS = {
 
 
 def effect_label(title):
-    """'↓ 7% Direct N₂O · ↓ 5% Indirect N₂O' — names the sources an action reduces.
-
-    The card used to show the action's mitigation tag ("Methane", "GHG", "N₂O").
-    Those tags grouped actions into broad gas categories that were then applied to
-    every source in the category, which is the behaviour ACTION_EFFECTS replaced, so
-    naming the tag on the interface would keep the superseded vocabulary alive.
-    """
     return " · ".join(f"↓ {frac * 100:.0f}% {src}"
                       for src, frac in ACTION_EFFECTS.get(title, {}).items())
 
 
 def source_statement(name, pct, leading):
-    """'Energy CO\u2082 is the leading source, accounting for 33% of the footprint.'"""
     label = SOURCE_LABELS.get(name, name)
     if leading:
         return f"{label} is the leading source, accounting for {pct:.0f}% of the footprint"
@@ -454,12 +347,6 @@ def source_statement(name, pct, leading):
 
 
 def build_decision_layer(sources_mg, annual_mg, characteristics=None):
-    """Return hotspots, source statements, reduction potential and recommendations.
-
-    `characteristics` gates which actions are eligible for this farm (see
-    ACTION_ELIGIBILITY). When omitted, every action is eligible - the behaviour
-    used by the synthetic-record unit tests.
-    """
     characteristics = characteristics or {}
     items = [(k, v) for k, v in sources_mg.items() if v > 0]
     items.sort(key=lambda kv: kv[1], reverse=True)
@@ -475,9 +362,6 @@ def build_decision_layer(sources_mg, annual_mg, characteristics=None):
             "primary": i == 0 and pct >= 25,
         })
 
-    # reported sources: the top three that each contribute at least 5%.
-    # The rank-one source is described as leading; it is emphasised (red) only
-    # when it also clears the 25% dominance threshold.
     reported = [h for h in hotspots[:3] if h["pct"] >= 5]
 
     source_statements = [{
@@ -485,11 +369,6 @@ def build_decision_layer(sources_mg, annual_mg, characteristics=None):
         "level": "red" if h["primary"] else "amber",
     } for h in reported]
 
-    # Recommendations come from the REPORTED sources only. Iterating hotspots[:3]
-    # without the 5% test would let a top-three source that is too small to be
-    # reported still surface an action, so the interface would offer a reduction
-    # against a driver it never told the reader about. None of the four cases in
-    # the study reaches that state, but nothing prevented it.
     recs = []
     for h in reported:
         for icon, title, body, pct, unit in REC_LIBRARY.get(h["name"], []):
@@ -499,10 +378,6 @@ def build_decision_layer(sources_mg, annual_mg, characteristics=None):
                          "reduction_pct": pct, "reduction_unit": unit,
                          "effect_label": effect_label(title)})
 
-    # The former "reduction potential" headline R = min(35, 0.6 x sum r_k) was
-    # removed: it was not weighted by the size of the affected sources and had no
-    # empirical basis, so it sat inconsistently beside the source-weighted
-    # scenario result. Only the scenario reduction is reported now.
     return {
         "hotspots": hotspots,
         "source_statements": source_statements,
@@ -510,10 +385,6 @@ def build_decision_layer(sources_mg, annual_mg, characteristics=None):
     }
 
 
-# Action-specific mitigation factors: each action reduces only the source it
-# physically targets. Keyed by the action title in REC_LIBRARY, so the mapping
-# is one action -> one effect. The tag carried by a recommendation is now a
-# display label only and no longer drives the simulation.
 ACTION_EFFECTS = {
     "Improve feed digestibility": {"Enteric CH\u2084": 0.14},
     "Cover manure storage":       {"Manure CH\u2084": 0.09},
@@ -525,26 +396,9 @@ ACTION_EFFECTS = {
 }
 
 
-# --------------------------------------------- action eligibility gate (B2.1)
-# Some actions are only physically applicable to some farms. Eligibility is
-# declared here as a condition attached to the action, evaluated against the
-# farm's characteristics - not branched in code. An action absent from this
-# map is always eligible. Each value names a characteristic that must be truthy.
-#
-# - Barn energy efficiency (lighting, ventilation, milk cooling) presupposes
-#   animal housing. A crop-only farm's energy is field machinery, fuel and
-#   herbicide, to which a barn factor does not apply, so it is excluded there and
-#   the energy source is reported as a hotspot without a quantified reduction.
-# - Manure-storage and biogas actions reduce methane from manure held in liquid
-#   or slurry STORAGE. A farm must document a liquid/slurry system; the poultry
-#   case uses solid storage with litter, so it is correctly excluded.
-# - Nitrogen actions presuppose nitrogen applied in excess of crop requirement.
-#   A farm qualifies if it land-applies manure nitrogen, or explicitly declares a
-#   surplus; the blueberry case applies 0.552 kg N/ha with no manure, so it is
-#   excluded rather than credited a nitrogen reduction it has no basis for.
 ACTION_ELIGIBILITY = {
     "Barn energy efficiency": "has_animal_housing",
-    "Cover manure storage":   "manure_liquid",
+    "Cover manure storage":   "manure_liquid_open",
     "Biogas recovery":        "manure_liquid",
     "Right-size nitrogen":    "nitrogen_manageable",
     "Reduce N losses":        "nitrogen_manageable",
@@ -552,44 +406,25 @@ ACTION_ELIGIBILITY = {
 
 
 def farm_characteristics(sources_mg, profile, land_manure_n_kg=0.0):
-    """Declarative farm traits the eligibility gate reads.
-
-    Derived from the parsed Holos output where possible, otherwise declared in
-    the farm-profile side-file:
-      - has_animal_housing: the farm has an animal source (enteric or manure CH4).
-      - manure_liquid: manure is a liquid/slurry system. Not carried in the CO2e
-        export, so read from the profile ("manure_storage": "liquid"|"slurry"|
-        "solid"); default not-liquid, so a storage action is never credited
-        without documented evidence.
-      - nitrogen_manageable: the farm land-applies manure nitrogen, or the profile
-        declares nitrogen applied above crop requirement. A crop farm with no
-        manure and a token fertiliser rate is excluded.
-    """
     enteric = sources_mg.get("Enteric CH₄", 0)
     manure = sources_mg.get("Manure CH₄", 0)
     system = str(profile.get("manure_storage", "")).lower()
     return {
         "has_animal_housing": (enteric > 0 or manure > 0),
         "manure_liquid": system in ("liquid", "slurry"),
+        "manure_liquid_open": (system in ("liquid", "slurry")
+                               and str(profile.get("manure_surface", "open")).lower() == "open"),
         "nitrogen_manageable": (land_manure_n_kg > 0
                                 or bool(profile.get("n_above_crop_requirement"))),
     }
 
 
 def action_eligible(title, characteristics):
-    """True unless the action declares a characteristic the farm does not have."""
     required = ACTION_ELIGIBILITY.get(title)
     return required is None or bool(characteristics.get(required))
 
 
 def apply_scenario(sources_mg, recommendations):
-    """Illustrative what-if: apply each action to the source it actually targets.
-
-    Where two selected actions target the same source their factors combine
-    multiplicatively - (1-f1)(1-f2) - so the residual compounds rather than the
-    reduction. That is the explicit interaction rule; a source is never reduced
-    by an action that does not name it.
-    """
     hits = {}
     for r in recommendations:
         for src, frac in ACTION_EFFECTS.get(r["title"], {}).items():
@@ -606,9 +441,7 @@ def apply_scenario(sources_mg, recommendations):
     return reduced
 
 
-# ---------------------------------------------------------------- public API
 def load_farm(farm_id):
-    """Load and assemble everything the dashboard needs for one farm."""
     co2e_p = _farm_file(farm_id, "CO2EEmissions")
     prod_p = _farm_file(farm_id, "EstimatesOfProduction")
     feed_p = _farm_file(farm_id, "FeedEstimates")
@@ -621,7 +454,6 @@ def load_farm(farm_id):
     feed = parse_feed(feed_p, farm_id) if feed_p else {}
     ftype = infer_farm_type(co2e_p, farm_id)
 
-    # optional side-files (Holos doesn't export these)
     profile = load_profile(farm_id)
     costs_p = _costs_file(farm_id)
     costs = parse_costs(costs_p) if costs_p else {
@@ -649,7 +481,6 @@ def load_farm(farm_id):
     scenario_sources = apply_scenario(sources_mg, decision["recommendations"])
     scenario_total_mg = round(sum(scenario_sources.values()), 3)
 
-    # group the 5 Holos categories into 4 dashboard slices for the donut
     donut = {
         "Enteric": round(sources_mg.get("Enteric CH\u2084", 0), 3),
         "Manure": round(sources_mg.get("Manure CH\u2084", 0), 3),

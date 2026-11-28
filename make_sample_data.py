@@ -1,25 +1,3 @@
-"""
-make_sample_data.py
-===================
-Generates Synthetic mock record farm CSVs in the Holos CLI export layout, so the
-dashboard can demonstrate every farm category before you have real Holos runs for
-all of them.
-
-These are clearly representative (not real Holos output). The magnitudes and source
-mixes follow the Atlantic Canada archetype signatures:
-    Dairy     - enteric CH4 dominant
-    Poultry   - no enteric; manure + barn energy
-    Blueberry - no animal emissions; soil N2O + field energy
-    Mixed     - a blend of two enterprises in one file
-
-Run:
-    python make_sample_data.py
-It writes Farm_3..Farm_9 CO2E + Production files into ./data and leaves the real
-Farm_2 (dairy) files untouched.
-
-To add real data instead: just drop real Holos exports into ./data using the same
-naming (Farm_<id>_CO2EEmissions_FarmenCA.csv, etc.) and delete the sample ones.
-"""
 import glob
 import json
 import os
@@ -36,15 +14,9 @@ HDR_PROD = ("Farm Name,Component Category,Component Name ,Component Group Name,M
 
 MONTHS = ["January", "February", "March", "April", "May", "June",
           "July", "August", "September", "October", "November", "December"]
-# mild seasonal weighting (spring/summer slightly higher)
 WEIGHTS = [0.07, 0.06, 0.08, 0.09, 0.10, 0.10, 0.10, 0.10, 0.09, 0.08, 0.07, 0.06]
 
-# ---- farm definitions: id -> profile ------------------------------------
-# sources are ANNUAL Mg CO2e: enteric, manure, dir_n2o, ind_n2o, energy
 FARMS = {
-    # Sample archetype catalog (ids 3-9). Any id that has acquired a REAL Holos
-    # export is skipped automatically at write time by _has_real_export(), so this
-    # dict can stay complete without ever overwriting real data the user drops in.
     "3": dict(category="Dairy cattle", group="Dairycattle", type="Dairy",
               src=(110.0, 6.5, 16.0, 6.0, 15.0),
               prod=dict(milk=250000, fpcm=115000, land_n=360000, harvest=0, beef=0),
@@ -172,23 +144,18 @@ def build_prod(fid, f):
                    p["land_n"] or "N/A", p["beef"] or "N/A", "N/A",
                    p["milk"], p["fpcm"], ""]),
              "",
-             # NB: two N/A cells after "Farm Total" (Component-Group + Month
-             # columns) so Harvest/Manure/Milk/FPCM line up with the header,
-             # exactly like the real Holos Farm Total row.
              _row(["", "", "Farm Total", "N/A", "N/A", p["harvest"] or "N/A", "N/A",
                    p["land_n"] or "N/A", p["beef"] or 0, 0, p["milk"], p["fpcm"], ""])]
     return "\r\n".join(lines) + "\r\n"
 
 
 def build_profile(fid, f):
-    """Representative profile.json (herd size, breed, system) for the sample farm."""
     p = dict(f.get("profile", {}))
     p["notes"] = ""
     return json.dumps(p, indent=2) + "\n"
 
 
 def build_costs(fid, f):
-    """Representative monthly Costs.csv (item, monthly_value, income/expenditure)."""
     lines = ["item,monthly_value,category"]
     for item, value, cat in f.get("costs", []):
         lines.append(_row([item, value, cat]))
@@ -201,13 +168,6 @@ def write(path, text):
 
 
 def _has_real_export(fid):
-    """True if a CO2E export exists for this id that this script did NOT write
-    (i.e. a real Holos drop under a different suffix, e.g. ..._Farm-en-CA.csv).
-
-    Lets the generator coexist with real data: as soon as a real export lands for
-    an id, this script skips it so it can never overwrite real data — no need to
-    hand-edit the FARMS dict every time a category goes live.
-    """
     target = os.path.abspath(
         os.path.join(DATA, f"Farm_{fid}_CO2EEmissions_FarmenCA.csv"))
     for p in glob.glob(os.path.join(DATA, f"Farm_{fid}_CO2EEmissions_*.csv")):

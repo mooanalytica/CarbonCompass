@@ -24,7 +24,6 @@
   </div>
 </div>
 
-<!-- what-if scenario -->
 <div class="card card-pad" style="margin-top:22px">
   <h2 class="card-title">Scenario Analysis — Baseline vs Improved Practices</h2>
   <div class="toggle-row">
@@ -52,14 +51,10 @@ const chart = new Chart(document.getElementById('wfChart'), {
     {label:'Baseline', data:D.base, backgroundColor:'#5b6fe0', borderRadius:6},
     {label:'Improved practices', data:D.scen, backgroundColor:'#28b463', borderRadius:6}
   ]},
-  // Animation is off so a bar's drawn height always equals its value on the axis.
-  // With it on, a screenshot taken before the grow animation finishes captures the
-  // bars part-height against a full-height axis, which is how the published
-  // Figure S3 came to show them at 68% of their own scale.
+
   options:{animation:false, plugins:{legend:{position:'bottom'}}, scales:{y:{grid:{color:'#eef1f5'},title:{display:true,text:'Mg CO₂e'}},x:{grid:{display:false}}}}
 });
-// Both series are visible on load, so the panel shows the baseline-versus-improved
-// comparison its heading promises. The switch isolates the improved scenario.
+
 const cb = document.getElementById('wf');
 cb.addEventListener('change', e=>{
   const only = e.target.checked;
