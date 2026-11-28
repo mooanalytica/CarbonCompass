@@ -5,8 +5,6 @@ services:
     ports:
       - "5000:5000"
     volumes:
-      # mount the project so editing files (and dropping new CSVs in ./data)
-      # shows up live without rebuilding the image
       - .:/app
     environment:
       - FLASK_DEBUG=1

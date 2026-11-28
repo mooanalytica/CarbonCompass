@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 {% block body %}
 
-<!-- profile stat cards (the production headline + intensity adapt to the farm type) -->
 <div class="grid stats4">
   <div class="stat green">
     {% if farm.milk_kg and farm.milk_kg > 0 %}
@@ -51,7 +50,6 @@
   </div>
 </div>
 
-<!-- farm profile cards -->
 <div class="section-h">&#127962; Farm Profile</div>
 <div class="grid prof-grid">
   {% for c in farm.profile_cards %}
@@ -66,7 +64,6 @@
   <p class="footnote" style="margin:-4px 0 4px">{{ farm.profile.notes }}</p>
 {% endif %}
 
-<!-- leading emission sources -->
 <div class="grid" style="margin-top:18px">
   <div class="card card-pad alarm-card">
     <h2 class="alarm-title">&#128202; Leading Emission Sources</h2>
@@ -78,7 +75,6 @@
   </div>
 </div>
 
-<!-- recommendation cards -->
 <div class="grid rec3" style="margin-top:18px">
   {% for r in farm.decision.recommendations %}
   <div class="card rec">
@@ -90,7 +86,6 @@
   {% endfor %}
 </div>
 
-<!-- my farm data — crop systems (no animals) show land/yield/soil/energy; livestock show herd/feed/manure/production -->
 <div class="section-h">&#128451; My Farm Data</div>
 {% set is_crop = (farm.donut.Enteric == 0 and farm.donut.Manure == 0) %}
 <div class="grid tiles4">

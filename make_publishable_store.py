@@ -1,31 +1,3 @@
-"""make_publishable_store.py — build the deidentified store for publication.
-
-Work item B1.7 (reviewer comment C12).
-
-WHAT THIS DOES
-    Reads the Holos project store and the Holos exports, strips the four fields
-    that can identify a participating producer, and writes everything else into
-    ./publish/ as flat CSV plus a README.
-
-    It never modifies a Holos export or a Holos project file. It only reads.
-
-WHAT IS WITHHELD, AND WHY
-    latitude, longitude   full-precision decimal degrees; locate the farm to
-                          within a metre
-    polygon id            AAFC polygon identifier; resolves to a small mapped
-                          polygon
-    farm name             the producer's own label for the holding
-
-    Nothing else is withheld. Herd structure, management periods, diet
-    parameters, housing and manure state, field inputs, soil class, run
-    settings, per-source totals, the rule library, the factor table and the
-    scenario results are all published, because none of them identifies anyone
-    once the four fields above are gone, and all of them are needed to
-    reproduce the study.
-
-Run:
-    python make_publishable_store.py
-"""
 import csv
 import json
 import os
@@ -34,14 +6,13 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import data_loader as dl  # noqa: E402
+import data_loader as dl
 
 OUT = os.path.join(HERE, "publish")
 DATA = os.path.join(HERE, "data")
 BLUEBERRY = os.path.join(HERE, "verification", "blueberry_csv")
-STORE = "holos_project_files"  # private Holos project files (contain farm coordinates); NOT distributed with this repository. Point this at your own Holos export/project folder to regenerate the deidentified store.
+STORE = "holos_project_files"
 
-# Case label -> (farm id, export directory). The label replaces the farm name.
 CASES = {
     "dairy": ("2", DATA),
     "poultry": ("4", DATA),
@@ -52,9 +23,6 @@ CASES = {
 SOURCES = ["Enteric CH\u2084", "Manure CH\u2084", "Direct N\u2082O",
            "Indirect N\u2082O", "Energy CO\u2082"]
 
-# Every field name that must never appear in the published store. Checked at
-# the end against the actual bytes written, so a future edit cannot leak one
-# by accident.
 FORBIDDEN_KEYS = ["Latitude", "Longitude", "PolygonId", "Polygon Number",
                   "Ecodistrict ID", "#Polygon ID"]
 FORBIDDEN_VALUES = ["45.8085", "-64.0623", "44.6440", "-63.4998",
@@ -62,9 +30,6 @@ FORBIDDEN_VALUES = ["45.8085", "-64.0623", "44.6440", "-63.4998",
 
 
 def w(name, header, rows):
-    # utf-8-sig: the source names carry subscripts (CH4, N2O, CO2e). Without a
-    # BOM, Excel on Windows reads the file as the system codepage and mangles
-    # every one of them, which matters for a file meant to be published.
     path = os.path.join(OUT, name)
     with open(path, "w", newline="", encoding="utf-8-sig") as fh:
         cw = csv.writer(fh)
@@ -79,7 +44,6 @@ def total_row(path, fid):
         dl._section_for_farm(list(dl._rows(path)), fid), "Farm Total")
 
 
-# ------------------------------------------------------------------ builders
 def source_totals():
     rows = []
     for case, (fid, ddir) in CASES.items():
@@ -151,7 +115,6 @@ def _settings(path):
 
 
 def run_parameters():
-    """Holos run settings, minus anything locating the farm."""
     drop = re.compile(r"(?i)latitude|longitude|polygon|ecodistrict|"
                       r"custom yield input file")
     rows = []

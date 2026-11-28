@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 {% block body %}
 
-<!-- stat cards -->
 <div class="grid stats4">
   <div class="stat blue">
     <div class="label">Emissions (Monthly avg)</div>
@@ -25,7 +24,6 @@
   </div>
 </div>
 
-<!-- overview + sources -->
 <div class="grid row-2" style="margin-top:18px">
   <div class="card card-pad">
     <h2 class="card-title">Emission Overview (monthly, kg CO&#8322;e)</h2>
@@ -37,7 +35,6 @@
   </div>
 </div>
 
-<!-- source share + production -->
 <div class="grid row-2eq" style="margin-top:18px">
   <div class="card card-pad">
     <h2 class="card-title">Emission Share by Source</h2>
@@ -70,7 +67,6 @@
   </div>
 </div>
 
-<!-- cost analysis — shown only when cost data is available -->
 {% if farm.costs.has_data %}
 <div class="card card-pad" style="margin-top:18px">
   <h2 class="card-title">Cost Analysis (Monthly)</h2>
@@ -112,8 +108,7 @@ new Chart(document.getElementById('overviewChart'), {
   type:'line',
   data:{labels:D.labels, datasets:[{data:D.monthly, borderColor:'#5b6fe0', backgroundColor:'rgba(91,111,224,.10)',
         fill:true, tension:.4, pointRadius:3, pointBackgroundColor:'#5b6fe0', borderWidth:3}]},
-  // animation off: see the note in what_if_scenario.html — a mid-animation
-  // screenshot renders a partially swept line or arc against a full-scale axis.
+
   options:{animation:false, plugins:{legend:{display:false}}, scales:{y:{grid:{color:'#eef1f5'}},x:{grid:{display:false}}}}
 });
 new Chart(document.getElementById('sourcesChart'), {
