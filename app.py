@@ -1,18 +1,9 @@
-"""
-app.py — CarbonCompass dashboard
-Reads Holos CLI CSV exports from ./data and renders the dashboard pages.
-
-Run:
-    pip install -r requirements.txt
-    python app.py
-    # open http://127.0.0.1:5000
-"""
 from flask import Flask, render_template, request, abort, redirect, url_for
 import data_loader as dl
 
 app = Flask(__name__)
 
-DEFAULT_FARM = None  # resolved on first request
+DEFAULT_FARM = None
 
 
 def _current_farm_id(default_first=True):
@@ -58,7 +49,6 @@ def all_assessments():
 
 @app.route("/new-assessment")
 def new_assessment():
-    # map farm-type label -> an available farm id (if any) for the deep link
     avail = {}
     for fid in dl.discover_farms():
         t = dl.load_farm(fid)["farm_type"]
@@ -84,13 +74,11 @@ def what_if_scenario():
 
 @app.route("/try-predictions")
 def try_predictions():
-    """Retained so links published before the rename keep working."""
     return redirect(url_for("what_if_scenario", **request.args), code=301)
 
 
 @app.route("/compare")
 def compare():
-    """Side-by-side comparison of two farms' emission sources and totals."""
     farms = dl.discover_farms()
     if not farms:
         abort(500, "No farm CSVs found in ./data")
@@ -107,7 +95,6 @@ def compare():
                            farm_a=farm_a, farm_b=farm_b)
 
 
-# ---- informational pages (sidebar) ----
 @app.route("/about")
 def about():
     return render_template("about.html", title="About Us", active="about", farm=None)
@@ -144,7 +131,6 @@ def feedbacks():
 
 @app.route("/page/<name>")
 def page(name):
-    # generic fallback for any not-yet-built section
     return render_template("page.html", title=name, active="", farm=None)
 
 

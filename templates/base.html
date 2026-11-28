@@ -7,15 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-<!-- Chart.js 4.4.1, vendored locally so a figure capture never depends on a CDN.
-     sha256 d2af8974e95271638772e9e9524db5b9a6f58d6ec2d5d781400447b4a31c681e
-     See static/js/VENDOR.md for provenance and how to re-verify. -->
+
 <script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
 </head>
 <body>
 <div class="shell">
 
-  <!-- ---------- sidebar ---------- -->
   <aside class="sidebar">
     <a class="side-home" href="{{ url_for('home') }}"><span class="ic">&#127968;</span> Home</a>
     <div class="menu-label">MENU</div>
@@ -35,7 +32,6 @@
             onclick="document.body.classList.toggle('side-collapsed')">&#10094;</button>
   </aside>
 
-  <!-- ---------- main ---------- -->
   <div class="main">
     <div class="topbar">
       <form class="search" onsubmit="return false">
@@ -71,7 +67,7 @@
 </div>
 {% block scripts %}{% endblock %}
 <script>
-// Topbar farm/scenario switcher: reload the current page with ?farm=<id>.
+
 (function () {
   var sel = document.getElementById('farmSelect');
   if (!sel) return;

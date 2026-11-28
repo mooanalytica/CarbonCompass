@@ -1,4 +1,3 @@
-# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -7,16 +6,13 @@ venv/
 env/
 .pytest_cache/
 
-# OS / editor
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
 
-# Private Holos project files — contain full-precision farm coordinates; never commit
 holos_project_files/
 holos_scenarios/
 *.holos
 
-# Node (manuscript tooling — not part of this application)
 node_modules/

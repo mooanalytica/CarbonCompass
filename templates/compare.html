@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 {% block body %}
 
-<!-- farm pickers -->
 <form class="card card-pad cmp-pick" method="get" action="{{ url_for('compare') }}">
   <div class="cmp-field">
     <label for="cmpA">Farm A</label>
@@ -23,11 +22,6 @@
   <button type="submit" class="btn-profile" style="margin-left:auto">Compare &#8594;</button>
 </form>
 
-<!-- headline comparison cards -->
-<!-- This is an emission-PROFILE comparison, not a performance ranking. The
-     absolute between-farm difference was removed (Round 3): comparing the totals
-     of farms of different type and scale carries no performance meaning. What is
-     compared is the shape of each footprint - leading source and methane share. -->
 <p class="footnote" style="margin:18px 0 0">Emission-profile comparison — not a
    performance ranking. Farms of different enterprise and scale are not ranked
    against one another.</p>
@@ -54,13 +48,11 @@
   </div>
 </div>
 
-<!-- grouped bar chart -->
 <div class="card card-pad" style="margin-top:18px">
   <h2 class="card-title">Emission Sources — {{ farm_a.farm_name }} vs {{ farm_b.farm_name }} (Mg CO&#8322;e)</h2>
   <canvas id="cmpChart" height="110"></canvas>
 </div>
 
-<!-- side-by-side table -->
 <div class="card card-pad" style="margin-top:18px">
   <h2 class="card-title">Comparison Table</h2>
   <table class="cmp-table">
@@ -102,8 +94,7 @@ new Chart(document.getElementById('cmpChart'), {
     {label:D.na, data:D.a, backgroundColor:'#5b6fe0', borderRadius:6},
     {label:D.nb, data:D.b, backgroundColor:'#28b463', borderRadius:6}
   ]},
-  // animation off: see the note in what_if_scenario.html — a mid-animation
-  // screenshot renders the bars short against a full-height axis.
+
   options:{animation:false, plugins:{legend:{position:'bottom'}},
     scales:{y:{grid:{color:'#eef1f5'},title:{display:true,text:'Mg CO₂e'}},x:{grid:{display:false}}}}
 });
