@@ -4,4 +4,4 @@ Manure CH₄,Cover manure storage,9,GHG,Manure CH₄=0.09,Covering storage or sh
 Manure CH₄,Biogas recovery,18,GHG,Manure CH₄=0.18,Capturing biogas from manure offsets energy use and reduces overall emissions.
 Direct N₂O,Right-size nitrogen,7,N₂O,Direct N₂O=0.07; Indirect N₂O=0.05,Match fertiliser and manure-N application to crop need and timing to lower direct soil N₂O.
 Indirect N₂O,Reduce N losses,5,N₂O,Indirect N₂O=0.05,Better application timing reduces leaching and volatilisation that drive indirect N₂O.
-Energy CO₂,Barn energy efficiency,11,GHG,Energy CO₂=0.11,"Efficient lighting, ventilation and milk cooling reduce energy CO₂, the clearest win in Atlantic winters."
+Energy CO₂,Barn energy efficiency,11,GHG,Energy CO₂=0.11,"Efficient lighting, ventilation and control systems reduce barn electricity use and energy CO₂."

@@ -320,8 +320,8 @@ REC_LIBRARY = {
     ],
     "Energy CO\u2082": [
         ("\U0001F50C", "Barn energy efficiency",
-         "Efficient lighting, ventilation and milk cooling reduce energy CO\u2082, "
-         "the clearest win in Atlantic winters.", 11, "GHG"),
+         "Efficient lighting, ventilation and control systems reduce barn "
+         "electricity use and energy CO\u2082.", 11, "GHG"),
     ],
 }
 
